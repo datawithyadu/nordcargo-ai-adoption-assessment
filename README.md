@@ -1,12 +1,20 @@
 # Nord Cargo — AI Adoption Assessment
 
-**Where can AI shorten the breakbulk quotation cycle, is it worth it, and how do we adopt it safely?**
+**Where can AI shorten the time to a first quotation in breakbulk chartering, is it worth it, and how do we adopt it safely?**
 
-> **Fictional case study.** Nord Cargo is a made-up company built to be realistic. All numbers are assumptions marked in [`assumptions-log.md`](assumptions-log.md) until they are validated with an industry practitioner.
+> **Fictional case study.** Nord Cargo is a made-up company built to be realistic. Every number is tagged in [`assumptions-log.md`](assumptions-log.md) and stays an assumption until it is validated with an industry practitioner. See [Limitations](#limitations).
 
 **Author:** Yadukrishnan M, Business Analyst · **Status:** Phase 1, Discovery · **Started:** December 2026
 
 ---
+
+## Objective
+
+Find the AI use cases that best shorten **time to first quotation** at Nord Cargo, prove whether they are worth the investment, and plan how to adopt them safely.
+
+**Target for the recommended solution:** a first quotation within **48 hours** for **80%** of workable enquiries (today: several days; assumption), with no loss of safety checks.
+
+The assessment is **solution-neutral**: use cases are ranked first, and only the top-ranked one becomes the pilot.
 
 ## The company
 
@@ -15,46 +23,68 @@
 | **Company** | Nord Cargo (fictional), a breakbulk chartering operator moving project and heavy-lift cargo worldwide |
 | **Size** | Mid-size: about 6 chartering managers and about 25 multipurpose and heavy-lift vessels |
 | **Systems** | A SaaS chartering platform (moved from email and Excel), plus vessel spec sheets, port information and cost spreadsheets |
-| **Process in focus** | Enquiry → checks → quotation → approval → negotiation |
+| **Process in focus** | Enquiry → checks → first quotation |
 
 ### Weekly enquiry funnel (assumption)
 
-| Stage | Per week |
-|---|---|
-| Enquiries received (shippers + brokers) | ~120 |
-| Complete enough to work on | ~60 |
-| Full quotations | ~25–30 |
-| Bookings | ~5–8 (about 20–30% of quotations) |
+```mermaid
+flowchart LR
+    A["Enquiries received<br/>~120 / week"] --> B["Complete enough<br/>to work on<br/>~60"]
+    B --> C["Full quotations<br/>~25–30"]
+    C --> D["Bookings<br/>~5–8<br/>(20–30% win rate)"]
+```
 
 The team can't check all 120 enquiries in full, so choosing which ones to pursue is part of the problem.
 
 ## The problem
 
-Digitalisation improved how information is **stored**, not how fast the team can **act** on it. The SaaS platform holds the data but doesn't do the checking: before every quotation, a chartering manager validates seven checks by hand (enquiry complete, freight basis, lifting capacity, vessel fit, port limits, stowage, voyage cost). A quotation cycle takes **1–2 weeks** because of:
+Digitalisation improved how information is **stored**, not how fast the team can **act** on it. The SaaS platform holds the data but doesn't do the checking: before every quotation, a chartering manager validates seven checks by hand (enquiry complete, freight basis, lifting capacity, vessel fit, port limits, stowage, voyage cost). Getting to a first quotation is slow because of:
 
 - **Incomplete enquiries:** missing dimensions, weights or dates mean several clarification rounds.
+- **Manual checks across scattered sources:** vessel sheets, port data and cost spreadsheets, checked one by one.
 - **Late change requests:** surprises at approval send the quotation back for revision.
-- **Price negotiation:** every rate revision starts another round.
 
-**Who is affected:** the chartering managers, who spend about 3–4 hours each per week on routine checks instead of commercial work. Knock-on effects reach the approver, sales and shippers.
+**Why it matters:**
 
-**Why it matters:** in breakbulk, the fastest credible quotation usually wins the cargo, and a missed check (such as an overestimated tandem-lift capacity) can lead to an unsafe lift, damaged cargo or a failed voyage.
+- **Lost cargo.** In breakbulk, the fastest credible quotation usually wins. If one booking is worth about **€50,000–150,000 in freight** (assumption), winning just **one extra booking a month** is worth about **€0.6–1.8 million in freight a year**.
+- **Safety.** A missed check, such as an overestimated tandem-lift capacity, can lead to an unsafe lift, damaged cargo or a failed voyage.
+- **Time.** Chartering managers spend about **3–4 hours each per week** on routine checks instead of commercial work: a smaller, secondary gain.
 
-**Scope.** In: the enquiry-to-quotation stage. Out: final rate decisions and negotiation, and every stage after booking.
+**Scope.** In: the enquiry-to-first-quotation stage. Out: final rate decisions and negotiation, and every stage after booking.
 
-Full problem statement and requirements: [Breakbulk Booking Assistant — Requirements](https://claude.ai/artifact/FuYmwv6qRkssrDRtucv4vK)
+Full problem statement: [Nord Cargo — Problem statement and requirements](https://claude.ai/artifact/FuYmwv6qRkssrDRtucv4vK)
+
+## Stakeholders
+
+| Stakeholder | Interest | Role in adoption |
+|---|---|---|
+| Chartering managers (~6) | Less routine checking, faster quotes | Main users; must trust the output |
+| Approver / head of chartering | Fewer returned quotations, no missed checks | Defines what must stay human-approved |
+| Management | Win rate, revenue, cost | Sponsor and budget owner |
+| Sales | Faster responses to shippers | Feels the impact on win rate |
+| IT | Integration with the SaaS platform, security | Data access, tool setup |
+| Compliance / data protection | GDPR, EU AI Act | Approves data use and risk level |
+| Shippers and brokers | Fast, accurate answers | Indirect: receive the quotations |
+
+## Data readiness (first view)
+
+AI adoption depends on data. Open questions for Phase 1:
+
+- Can enquiries and quotations be exported from the SaaS platform (API, CSV), or only viewed?
+- Are vessel specifications and port limits structured data, or PDFs and spreadsheets?
+- Is there enough history (past enquiries, quotations, outcomes) to measure baselines?
 
 ## Approach
 
 | Phase | What I do | Output |
 |---|---|---|
-| 0 · Setup | Company, process, problem statement, repo, logs | This README, decisions and assumptions logs |
-| 1 · Discovery | Company profile, stakeholders, as-is process map, pain points, baseline numbers, practitioner check | `01-discovery/` |
+| 0 · Setup | Company, process, problem statement, repo setup, logs | Problem statement, decisions and assumptions logs |
+| 1 · Discovery | Stakeholders, as-is process map, pain points, baseline numbers, data readiness, practitioner check | `01-discovery/` |
 | 2 · Use cases | 8–10 AI use cases along the process, scored on value, effort, data readiness and risk | `02-use-cases/` (scoring sheet, value-vs-effort matrix) |
 | 3 · Business case | To-be process, costs, benefits, ROI and payback (best, expected, worst), sensitivity check | `03-business-case/` |
 | 4 · Risk & compliance | GDPR, EU AI Act classification, human-in-the-loop points, risk register | `04-risk/` |
 | 5 · Pilot & adoption | Pilot scope, KPIs and go/no-go rule, change and training plan, rollout, adoption tracking | `05-adoption/` |
-| 6 · Packaging | Findings story, 10-slide summary deck, retro | README results section, `deck/` |
+| 6 · Packaging | Findings story, 10-slide summary deck, retro | Results section, `deck/` |
 
 ## Repository structure
 
@@ -72,14 +102,20 @@ nordcargo-ai-adoption-assessment/
 
 ## Guiding principles
 
-- **The human stays the judge.** AI prepares and flags; the chartering manager decides, especially on safety, stowage and the final rate.
-- **Safety checks are code, not LLM.** Lifting capacity, vessel fit and port limits must give the same answer every time.
-- **Measured, not assumed.** Every number is tagged as a source or an assumption, and the assumptions get validated.
-- **Adoption over technology.** A tool that people don't use saves nothing; the change plan matters as much as the build.
+- **Solution-neutral.** Rank the use cases before choosing anything to build.
+- **The human stays the judge.** AI prepares and flags; people decide, especially on safety and the final rate.
+- **Measured, not assumed.** Every number is a source or a labelled assumption, and assumptions get validated.
+- **Adoption over technology.** A tool people don't use saves nothing; the change plan matters as much as the build.
+
+## Limitations
+
+- Nord Cargo is fictional; its profile is built from my BA experience in breakbulk and public information.
+- All volumes, hours and values are assumptions until checked. A chartering manager has been contacted for validation (pending).
+- The business case uses freight revenue, not margin; margin data would make it more precise.
 
 ## What comes next
 
-The top-ranked use case becomes the pilot: the **Breakbulk Booking Assistant**, a prototype that runs the rule-based checks in code, flags missing information and drafts clarification emails, measured against the KPIs from this assessment.
+The top-ranked use case from Phase 2 becomes a pilot prototype, measured against the KPIs from this assessment. Expected candidate: automating the rule-based checks and flagging missing enquiry information, to be confirmed by the scoring.
 
 ## Results
 
