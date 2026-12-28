@@ -319,12 +319,11 @@ def ask_local(enquiry, version, call=call_ollama):
 # ---------- API model ----------
 
 def load_env(path=ROOT / ".env"):
-    """Read ANTHROPIC_API_KEY from .env unless it is already set."""
+    """Read the API key from .env unless ANTHROPIC_API_KEY is already set. The key may have any name there."""
     if path.exists():
-        for line in path.read_text(encoding="utf-8-sig").splitlines():
-            key, _, value = line.partition("=")
-            if key.strip() == "ANTHROPIC_API_KEY" and value.strip():
-                os.environ.setdefault("ANTHROPIC_API_KEY", value.strip().strip("\"'"))
+        key = re.search(r"sk-ant-[\w-]+", path.read_text(encoding="utf-8-sig"))
+        if key:
+            os.environ.setdefault("ANTHROPIC_API_KEY", key.group())
 
 
 def api_request_for(enquiry):
@@ -468,7 +467,7 @@ def main():
     except TypeError as error:
         if "authentication method" not in str(error):  # how the package reports that there is no key
             raise
-        print("No API key found. Add ANTHROPIC_API_KEY=... to .env. Nothing was sent.")
+        print("No API key found. Add Nord-Cargo-test=sk-ant-... to .env. Nothing was sent.")
         return 2
     return 1 if failures else 0
 

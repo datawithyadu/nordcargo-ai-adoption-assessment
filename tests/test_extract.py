@@ -212,12 +212,15 @@ class Calls(unittest.TestCase):
             self.main("unit-test", "--model", "api")
 
     def test_env_file(self):
-        with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", clear=True):
-            path = Path(folder, ".env")
-            path.write_text('OTHER=1\nANTHROPIC_API_KEY="abc"\n', encoding="utf-8")
-            ex.load_env(path)
-            self.assertEqual(ex.os.environ["ANTHROPIC_API_KEY"], "abc")
-            self.assertNotIn("OTHER", ex.os.environ)
+        key = "sk-ant-test_1-A"
+        for line in (f'ANTHROPIC_API_KEY="{key}"', f"Nord-Cargo-test={key}", f"Nord-Cargo-test: {key}",
+                     f"Nord-Cargo-test\n{key}", key):
+            with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", clear=True):
+                path = Path(folder, ".env")
+                path.write_text(f"OTHER=1\n{line}\n", encoding="utf-8")
+                ex.load_env(path)
+                self.assertEqual(ex.os.environ.get("ANTHROPIC_API_KEY"), key, line)
+                self.assertNotIn("OTHER", ex.os.environ)
 
     def test_missing_model(self):
         with self.assertRaises(ex.ModelError):
