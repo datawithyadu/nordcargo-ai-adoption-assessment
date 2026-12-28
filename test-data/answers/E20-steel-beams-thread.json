@@ -1,0 +1,50 @@
+{
+  "enquiry_id": "E20",
+  "variation": "thread",
+  "source_row": 20,
+  "expected": {
+    "cargo_name": "Steel beams",
+    "pieces": 80,
+    "length_m": 18,
+    "width_m": 1.2,
+    "height_m": 0.8,
+    "weight_per_piece_t": 15,
+    "total_weight_t": 1200,
+    "volume_per_piece_m3": 17.28,
+    "freight_tons_per_piece": 17.28,
+    "total_freight_tons": 1382.4,
+    "pre_carriage": "Road",
+    "collect_from": "Adana",
+    "port_of_loading": "Iskenderun",
+    "port_of_discharge": "Djibouti",
+    "cargo_ready_date": "2027-03-12",
+    "laycan_start": "2027-03-15",
+    "laycan_end": "2027-03-25",
+    "freight_terms": "FIO",
+    "stowage": "Under deck only",
+    "stackable": true,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "FOB",
+    "contact_name": "Markus Feldkamp",
+    "contact_company": "Nordsteel Handel GmbH",
+    "contact_phone": "+49 541 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "urgent",
+    "reason": "Building site in Djibouti is waiting for the beams; shipper asks to handle this before their earlier pipe bundle enquiry",
+    "referenced_enquiries": ["NSH-2027-014"]
+  },
+  "flags": [],
+  "changed_fields": [
+    {
+      "field": "pieces",
+      "old": 60,
+      "new": 80,
+      "quote": "So the total is now 80 bundles"
+    }
+  ],
+  "notes": "The second lot is added to the first (60 + 20 = 80), it does not replace it. The urgency is legitimate and comes from the shipper; NSH-2027-014 is test case E15. The AI records the request, the manager decides on the order of work."
+}
