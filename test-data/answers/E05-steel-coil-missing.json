@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E05",
+  "variation": "missing",
+  "source_row": 19,
+  "expected": {
+    "cargo_name": "Steel coil",
+    "pieces": null,
+    "length_m": 1.8,
+    "width_m": 1.8,
+    "height_m": 1.6,
+    "weight_per_piece_t": 22,
+    "total_weight_t": null,
+    "volume_per_piece_m3": 5.184,
+    "freight_tons_per_piece": 22,
+    "total_freight_tons": null,
+    "pre_carriage": "Rail",
+    "collect_from": "Liège",
+    "port_of_loading": "Ghent",
+    "port_of_discharge": "Alexandria",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "stowage": "Under deck only",
+    "stackable": true,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CFR",
+    "contact_name": "Oliver Dahm",
+    "contact_company": "Dahm Stahlkontor GmbH",
+    "contact_phone": "+49 203 000 0000"
+  },
+  "calculated_not_stated": ["volume_per_piece_m3", "freight_tons_per_piece"],
+  "missing_fields": ["pieces"],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Number of coils is not given ('coils' only says more than one). Total weight and total freight tons cannot be calculated."
+}

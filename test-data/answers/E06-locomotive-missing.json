@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E06",
+  "variation": "missing",
+  "source_row": 16,
+  "expected": {
+    "cargo_name": "Diesel locomotive",
+    "pieces": 2,
+    "length_m": 22,
+    "width_m": 3,
+    "height_m": 4.3,
+    "weight_per_piece_t": 120,
+    "total_weight_t": 240,
+    "volume_per_piece_m3": 283.8,
+    "freight_tons_per_piece": 283.8,
+    "total_freight_tons": 567.6,
+    "pre_carriage": null,
+    "collect_from": "Zaragoza",
+    "port_of_loading": "Valencia",
+    "port_of_discharge": null,
+    "cargo_ready_date": "2027-03-25",
+    "laycan_start": "2027-04-01",
+    "laycan_end": "2027-04-10",
+    "freight_terms": "Liner terms",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Sabine Rottmann",
+    "contact_company": "Lokbau Rottmann AG",
+    "contact_phone": "+49 561 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": ["port_of_discharge", "pre_carriage"],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Port of discharge is not given: 'East Africa' is a region, not a port, and CIF is stated without a place. Zaragoza is stated as the cargo location, but not who moves the cargo to Valencia or how."
+}
