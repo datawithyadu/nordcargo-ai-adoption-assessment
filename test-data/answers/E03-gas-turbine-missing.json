@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E03",
+  "variation": "missing",
+  "source_row": 2,
+  "expected": {
+    "cargo_name": "Gas turbine",
+    "pieces": 1,
+    "length_m": 12,
+    "width_m": 4.5,
+    "height_m": 4.6,
+    "weight_per_piece_t": 290,
+    "total_weight_t": 290,
+    "volume_per_piece_m3": 248.4,
+    "freight_tons_per_piece": 290,
+    "total_freight_tons": 290,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Genoa",
+    "port_of_discharge": "Dammam",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": null,
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Matthias Kroll",
+    "contact_company": "Kroll & Westhoff Energieanlagen GmbH",
+    "contact_phone": "+49 201 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": ["freight_terms"],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Freight terms are not given and must not be inferred from CIF or from the use of ship's gear. collect_from is null but not missing, because the shipper delivers to port. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
+}

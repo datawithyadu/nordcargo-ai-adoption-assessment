@@ -1,0 +1,50 @@
+{
+  "enquiry_id": "E19",
+  "variation": "thread",
+  "source_row": 2,
+  "expected": {
+    "cargo_name": "Gas turbine",
+    "pieces": 1,
+    "length_m": 12,
+    "width_m": 4.5,
+    "height_m": 4.6,
+    "weight_per_piece_t": 290,
+    "total_weight_t": 290,
+    "volume_per_piece_m3": 248.4,
+    "freight_tons_per_piece": 290,
+    "total_freight_tons": 290,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "La Spezia",
+    "port_of_discharge": "Dammam",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Konrad Wieland",
+    "contact_company": "Wieland Turbomaschinen GmbH",
+    "contact_phone": "+49 641 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "changed_fields": [
+    {
+      "field": "port_of_loading",
+      "old": "Genoa",
+      "new": "La Spezia",
+      "quote": "We will deliver the turbine to La Spezia instead"
+    }
+  ],
+  "notes": "Latest port of loading wins. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
+}

@@ -32,5 +32,11 @@
   },
   "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
   "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
   "notes": "Clean baseline. 'Stamping plant project in Veracruz' is context, not a field. Transit time and vessel questions are requests, not cargo data."
 }

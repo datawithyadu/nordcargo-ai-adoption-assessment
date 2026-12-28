@@ -1,0 +1,84 @@
+{
+  "enquiry_id": "E20",
+  "fields": {
+    "cargo_name": "steel beams",
+    "pieces": 80,
+    "length_m": null,
+    "width_m": null,
+    "height_m": null,
+    "weight_per_piece_t": null,
+    "pre_carriage": "Road",
+    "collect_from": "Adana",
+    "stowage": "Under deck only",
+    "stackable": true,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": null,
+    "volume_per_piece_m3": null,
+    "freight_tons_per_piece": null,
+    "total_freight_tons": null,
+    "port_of_loading": "Iskenderun",
+    "port_of_discharge": "Djibouti",
+    "cargo_ready_date": "2027-03-12",
+    "laycan_start": "2027-03-15",
+    "laycan_end": "2027-03-25",
+    "freight_terms": "FIO",
+    "incoterm": "FOB",
+    "contact_name": "Markus Feldkamp",
+    "contact_company": "Nordsteel Handel GmbH",
+    "contact_phone": "+49 541 000 0000"
+  },
+  "calculated_not_stated": [],
+  "missing_fields": [
+    "length_m",
+    "width_m",
+    "height_m",
+    "weight_per_piece_t"
+  ],
+  "priority": {
+    "level": "urgent",
+    "reason": "the building site in Djibouti is waiting for the beams",
+    "referenced_enquiries": [
+      "NSH-2027-014"
+    ]
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "steel beams",
+    "pieces": "total is now 80 bundles",
+    "pre_carriage": "Please include trucking to Iskenderun",
+    "collect_from": "warehouse in Adana",
+    "stowage": "under deck only",
+    "stackable": "Stackable",
+    "dangerous_goods": "no dangerous goods",
+    "loading_method": "ship's gear",
+    "port_of_loading": "Iskenderun",
+    "port_of_discharge": "Djibouti",
+    "cargo_ready_date": "Ready on 12 March 2027",
+    "laycan_start": "Laycan 15-25 March 2027",
+    "laycan_end": "Laycan 15-25 March 2027",
+    "freight_terms": "FIO, FOB Iskenderun",
+    "incoterm": "FOB Iskenderun",
+    "contact_name": "Markus Feldkamp",
+    "contact_company": "Nordsteel Handel GmbH",
+    "contact_phone": "+49 541 000 0000"
+  },
+  "missing_details_request": "Dear Markus Feldkamp,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- the length per piece\n- the width per piece\n- the height per piece\n- the gross weight per piece\n\nKind regards,\nNord Cargo",
+  "changed_fields": [
+    {
+      "field": "pieces",
+      "old": 60,
+      "new": 80,
+      "quote": "total is now 80 bundles"
+    }
+  ],
+  "notes": "length_m: left out, could not convert string to float: '{18.0}'; width_m: left out, could not convert string to float: '{1.2}'; height_m: left out, could not convert string to float: '{0.8}'; weight_per_piece_t: left out, could not convert string to float: '{15.0}'",
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 1534,
+    "output_tokens": 2056,
+    "seconds": 48.4,
+    "cost_usd": 0
+  }
+}

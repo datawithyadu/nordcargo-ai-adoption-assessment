@@ -1,0 +1,78 @@
+{
+  "enquiry_id": "E05",
+  "fields": {
+    "cargo_name": "steel coils",
+    "pieces": 1,
+    "length_m": 1.8,
+    "width_m": 1.8,
+    "height_m": 1.6,
+    "weight_per_piece_t": 22,
+    "pre_carriage": "Rail",
+    "collect_from": "Liège",
+    "port_of_loading": "Ghent",
+    "port_of_discharge": "Alexandria",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "stowage": null,
+    "stackable": true,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CFR",
+    "contact_name": "Oliver Dahm",
+    "contact_company": "Dahm Stahlkontor GmbH",
+    "contact_phone": "+49 203 000 0000",
+    "total_weight_t": 22,
+    "volume_per_piece_m3": 5.184,
+    "freight_tons_per_piece": 22,
+    "total_freight_tons": 22
+  },
+  "calculated_not_stated": [
+    "total_weight_t",
+    "volume_per_piece_m3",
+    "freight_tons_per_piece",
+    "total_freight_tons"
+  ],
+  "missing_fields": [
+    "stowage"
+  ],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "steel coils",
+    "pieces": "Each coil",
+    "length_m": "1.8",
+    "width_m": "1.8",
+    "height_m": "1.6",
+    "weight_per_piece_t": "22 t",
+    "pre_carriage": "Please include the rail leg Liège - Ghent",
+    "collect_from": "Liège",
+    "port_of_loading": "Ghent",
+    "port_of_discharge": "Alexandria",
+    "cargo_ready_date": "1 March 2027",
+    "laycan_start": "5-15 March 2027",
+    "laycan_end": "5-15 March 2027",
+    "freight_terms": "FIO",
+    "stackable": "Coils can be stacked",
+    "dangerous_goods": "Not dangerous",
+    "loading_method": "loading with ship's gear",
+    "incoterm": "CFR",
+    "contact_name": "Oliver Dahm",
+    "contact_company": "Dahm Stahlkontor GmbH",
+    "contact_phone": "+49 203 000 0000"
+  },
+  "missing_details_request": "Dear Oliver Dahm,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- whether the cargo may be carried on deck\n\nKind regards,\nNord Cargo",
+  "notes": "stowage: left out, 'under deck' is not an allowed value",
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 848,
+    "output_tokens": 882,
+    "seconds": 18.7
+  }
+}

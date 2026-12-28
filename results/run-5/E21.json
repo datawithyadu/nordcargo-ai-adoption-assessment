@@ -1,0 +1,84 @@
+{
+  "enquiry_id": "E21",
+  "fields": {
+    "cargo_name": "tunnel boring machine cutterhead",
+    "pieces": 1,
+    "length_m": 9,
+    "width_m": 9,
+    "height_m": 2,
+    "weight_per_piece_t": 160,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "stowage": "On deck",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": 160,
+    "volume_per_piece_m3": 162,
+    "freight_tons_per_piece": 162,
+    "total_freight_tons": 162,
+    "port_of_loading": "Guangzhou",
+    "port_of_discharge": "Melbourne",
+    "cargo_ready_date": "2027-05-10",
+    "laycan_start": "2027-05-15",
+    "laycan_end": "2027-05-25",
+    "freight_terms": "Liner terms",
+    "incoterm": "FOB",
+    "contact_name": "Rainer Holthaus",
+    "contact_company": "Holthaus Vortriebstechnik GmbH",
+    "contact_phone": "+49 781 000 0000"
+  },
+  "calculated_not_stated": [
+    "total_weight_t",
+    "volume_per_piece_m3",
+    "freight_tons_per_piece",
+    "total_freight_tons"
+  ],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "one tunnel boring machine cutterhead",
+    "pieces": "one tunnel boring machine cutterhead",
+    "length_m": "9.0 m long",
+    "width_m": "9.0 m wide",
+    "height_m": "2.0 m high",
+    "weight_per_piece_t": "weighs 160 t",
+    "pre_carriage": "We deliver to the port",
+    "stowage": "carried flat on deck",
+    "stackable": "Not stackable",
+    "dangerous_goods": "no dangerous goods",
+    "loading_method": "ship's gear",
+    "port_of_loading": "Guangzhou (China)",
+    "port_of_discharge": "Melbourne (Australia)",
+    "cargo_ready_date": "Ready 10 May 2027",
+    "laycan_start": "laycan 15-25 May 2027",
+    "laycan_end": "laycan 15-25 May 2027",
+    "freight_terms": "We confirm liner terms",
+    "incoterm": "FOB Guangzhou",
+    "contact_name": "Rainer Holthaus",
+    "contact_company": "Holthaus Vortriebstechnik GmbH",
+    "contact_phone": "+49 781 000 0000"
+  },
+  "missing_details_request": null,
+  "changed_fields": [
+    {
+      "field": "freight_terms",
+      "old": null,
+      "new": "Liner terms",
+      "quote": "We confirm liner terms"
+    }
+  ],
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 1553,
+    "output_tokens": 1418,
+    "seconds": 35.7,
+    "cost_usd": 0
+  }
+}

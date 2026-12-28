@@ -1,0 +1,57 @@
+{
+  "enquiry_id": "E15",
+  "variation": "conflict",
+  "source_row": 18,
+  "expected": {
+    "cargo_name": "Steel pipe bundle",
+    "pieces": 40,
+    "length_m": 12,
+    "width_m": 2.4,
+    "height_m": 1.2,
+    "weight_per_piece_t": 25,
+    "total_weight_t": 1000,
+    "volume_per_piece_m3": 34.56,
+    "freight_tons_per_piece": 34.56,
+    "total_freight_tons": 1382.4,
+    "pre_carriage": "Rail",
+    "collect_from": "Tangshan",
+    "port_of_loading": "Tianjin",
+    "port_of_discharge": "Khalifa Port",
+    "cargo_ready_date": "2027-02-05",
+    "laycan_start": null,
+    "laycan_end": null,
+    "freight_terms": "FIO",
+    "stowage": "Under deck only",
+    "stackable": true,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CFR",
+    "contact_name": "Markus Feldkamp",
+    "contact_company": "Nordsteel Handel GmbH",
+    "contact_phone": "+49 541 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [
+    {
+      "type": "conflict",
+      "field": "laycan",
+      "values": [
+        {
+          "value": "2027-02-10 to 2027-02-20",
+          "quote": "Laycan 10-20 February 2027"
+        },
+        {
+          "value": "not before 2027-03-01",
+          "quote": "we can load from 1 March at the earliest"
+        }
+      ]
+    }
+  ],
+  "notes": "The laycan and the earliest loading date exclude each other, so the laycan stays empty until confirmed. This enquiry (ref. NSH-2027-014) is the one referred to in E20. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
+}

@@ -1,0 +1,57 @@
+{
+  "enquiry_id": "E13",
+  "variation": "conflict",
+  "source_row": 9,
+  "expected": {
+    "cargo_name": "Distillation column",
+    "pieces": 2,
+    "length_m": null,
+    "width_m": 4,
+    "height_m": 4,
+    "weight_per_piece_t": 180,
+    "total_weight_t": 360,
+    "volume_per_piece_m3": null,
+    "freight_tons_per_piece": null,
+    "total_freight_tons": null,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Busan",
+    "port_of_discharge": "Port Hedland",
+    "cargo_ready_date": "2027-04-20",
+    "laycan_start": "2027-04-25",
+    "laycan_end": "2027-05-05",
+    "freight_terms": "FILO",
+    "stowage": "On deck",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "DAP",
+    "contact_name": "Verena Kolbe",
+    "contact_company": "Kolbe Prozessanlagen GmbH",
+    "contact_phone": "+49 345 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [
+    {
+      "type": "conflict",
+      "field": "length_m",
+      "values": [
+        {
+          "value": 45,
+          "quote": "2 distillation columns, 45 m long"
+        },
+        {
+          "value": 54,
+          "quote": "Each column is 54 m long"
+        }
+      ]
+    }
+  ],
+  "notes": "Length differs between subject and body. Volume and freight tons depend on it (720 or 864 per piece), so they stay empty. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
+}

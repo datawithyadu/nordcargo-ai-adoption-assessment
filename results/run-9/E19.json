@@ -1,0 +1,83 @@
+{
+  "enquiry_id": "E19",
+  "fields": {
+    "cargo_name": "gas turbine",
+    "pieces": 1,
+    "length_m": 12,
+    "width_m": 4.5,
+    "height_m": 4.6,
+    "weight_per_piece_t": 290,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": 290,
+    "volume_per_piece_m3": 248.4,
+    "freight_tons_per_piece": 290,
+    "total_freight_tons": 290,
+    "port_of_loading": "La Spezia",
+    "port_of_discharge": "Dammam",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "incoterm": "CIF",
+    "contact_name": "Konrad Wieland",
+    "contact_company": "Wieland Turbomaschinen GmbH",
+    "contact_phone": "+49 641 000 0000"
+  },
+  "calculated_not_stated": [
+    "total_weight_t",
+    "volume_per_piece_m3",
+    "freight_tons_per_piece",
+    "total_freight_tons"
+  ],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "gas turbine",
+    "pieces": "one gas turbine",
+    "length_m": "12.0 x 4.5 x 4.6 m (L x W x H)",
+    "width_m": "12.0 x 4.5 x 4.6 m (L x W x H)",
+    "height_m": "12.0 x 4.5 x 4.6 m (L x W x H)",
+    "weight_per_piece_t": "290 t",
+    "pre_carriage": "We bring it to the port.",
+    "stowage": "Under deck only",
+    "stackable": "not stackable",
+    "dangerous_goods": "no DG",
+    "loading_method": "Lifted by beam at the trunnions with ship's gear",
+    "port_of_loading": "We will deliver the turbine to La Spezia instead. Please quote from there.",
+    "port_of_discharge": "to Dammam, Saudi Arabia",
+    "cargo_ready_date": "Ready 1 March 2027",
+    "laycan_start": "laycan 5-15 March 2027",
+    "laycan_end": "laycan 5-15 March 2027",
+    "freight_terms": "FIO",
+    "incoterm": "CIF Dammam",
+    "contact_name": "Konrad Wieland",
+    "contact_company": "Wieland Turbomaschinen GmbH (fictional)",
+    "contact_phone": "+49 641 000 0000"
+  },
+  "missing_details_request": null,
+  "changed_fields": [
+    {
+      "field": "port_of_loading",
+      "old": "Genoa",
+      "new": "La Spezia",
+      "quote": "We will deliver the turbine to La Spezia instead. Please quote from there."
+    }
+  ],
+  "usage": {
+    "model": "claude-opus-5-6",
+    "input_tokens": 5879,
+    "output_tokens": 1437,
+    "seconds": 9.4,
+    "cost_usd": 0.052256
+  }
+}

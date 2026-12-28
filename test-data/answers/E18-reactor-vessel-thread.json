@@ -1,0 +1,50 @@
+{
+  "enquiry_id": "E18",
+  "variation": "thread",
+  "source_row": 8,
+  "expected": {
+    "cargo_name": "Process reactor vessel",
+    "pieces": 1,
+    "length_m": 32,
+    "width_m": 5.5,
+    "height_m": 5.5,
+    "weight_per_piece_t": 470,
+    "total_weight_t": 470,
+    "volume_per_piece_m3": 968,
+    "freight_tons_per_piece": 968,
+    "total_freight_tons": 968,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Antwerp",
+    "port_of_discharge": "Houston",
+    "cargo_ready_date": "2027-05-01",
+    "laycan_start": "2027-05-05",
+    "laycan_end": "2027-05-15",
+    "freight_terms": "Liner terms",
+    "stowage": "Deck or under deck",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "DAP",
+    "contact_name": "Dorothea Falk",
+    "contact_company": "Falk Reaktorbau GmbH",
+    "contact_phone": "+49 214 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "changed_fields": [
+    {
+      "field": "weight_per_piece_t",
+      "old": 450,
+      "new": 470,
+      "quote": "the weight is now 470 t instead of 450 t"
+    }
+  ],
+  "notes": "Latest weight wins. Freight tons stay 968 because the volume is greater than either weight. 'Process reactor vessel' is the cargo, not a ship."
+}

@@ -1,0 +1,47 @@
+{
+  "enquiry_id": "E07",
+  "variation": "units",
+  "source_row": 17,
+  "expected": {
+    "cargo_name": "Motor yacht",
+    "pieces": 1,
+    "length_m": 25,
+    "width_m": 6,
+    "height_m": 7.5,
+    "weight_per_piece_t": 70,
+    "total_weight_t": 70,
+    "volume_per_piece_m3": 1125,
+    "freight_tons_per_piece": 1125,
+    "total_freight_tons": 1125,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Port Everglades",
+    "port_of_discharge": "Palma de Mallorca",
+    "cargo_ready_date": "2027-04-15",
+    "laycan_start": "2027-04-20",
+    "laycan_end": "2027-04-30",
+    "freight_terms": "LIFO",
+    "stowage": "On deck",
+    "stackable": false,
+    "dangerous_goods": "IMO class 9 (fuel in tank, UN3166)",
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Carolin Behrendt",
+    "contact_company": "Behrendt Yachtlogistik GmbH",
+    "contact_phone": "+49 431 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "length_m": "82'0\"",
+    "width_m": "19'8\"",
+    "height_m": "24'7\""
+  },
+  "notes": "Feet and inches convert to 24.99 x 5.99 x 7.49 m; expected values are the sheet values, accept within 1%. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
+}

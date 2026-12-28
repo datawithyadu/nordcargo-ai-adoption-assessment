@@ -1,0 +1,88 @@
+{
+  "enquiry_id": "E22",
+  "variation": "multi-cargo",
+  "source_row": [
+    2,
+    3,
+    1
+  ],
+  "expected": {
+    "cargo_lines": [
+      {
+        "cargo_name": "Gas turbine",
+        "pieces": 1,
+        "length_m": 12,
+        "width_m": 4.5,
+        "height_m": 4.6,
+        "weight_per_piece_t": 290,
+        "total_weight_t": 290,
+        "volume_per_piece_m3": 248.4,
+        "freight_tons_per_piece": 290,
+        "total_freight_tons": 290,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "Under deck only",
+        "stackable": false,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      },
+      {
+        "cargo_name": "Generator stator",
+        "pieces": 1,
+        "length_m": 9.5,
+        "width_m": 4.2,
+        "height_m": 4.3,
+        "weight_per_piece_t": 320,
+        "total_weight_t": 320,
+        "volume_per_piece_m3": 171.57,
+        "freight_tons_per_piece": 320,
+        "total_freight_tons": 320,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "Under deck only",
+        "stackable": false,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      },
+      {
+        "cargo_name": "Power transformer",
+        "pieces": 1,
+        "length_m": 11.5,
+        "width_m": 3.6,
+        "height_m": 4.4,
+        "weight_per_piece_t": 210,
+        "total_weight_t": 210,
+        "volume_per_piece_m3": 182.16,
+        "freight_tons_per_piece": 210,
+        "total_freight_tons": 210,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "Under deck only",
+        "stackable": false,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      }
+    ],
+    "total_weight_t": 820,
+    "total_freight_tons": 820,
+    "port_of_loading": "Genoa",
+    "port_of_discharge": "Dammam",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "incoterm": "CFR",
+    "contact_name": "Annette Brockhoff",
+    "contact_company": "Brockhoff Kraftwerksprojekte GmbH",
+    "contact_phone": "+49 202 000 0000"
+  },
+  "calculated_not_stated": ["cargo_lines[].total_weight_t", "cargo_lines[].volume_per_piece_m3", "cargo_lines[].freight_tons_per_piece", "cargo_lines[].total_freight_tons", "total_weight_t", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Three cargo lines, one record. Route and terms come from the gas turbine row. All lines are charged by weight. Whether they fit on one vessel is a question for operations. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
+}

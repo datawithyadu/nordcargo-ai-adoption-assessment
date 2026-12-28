@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E02",
+  "variation": "missing",
+  "source_row": 1,
+  "expected": {
+    "cargo_name": "Power transformer",
+    "pieces": 1,
+    "length_m": 11.5,
+    "width_m": 3.6,
+    "height_m": 4.4,
+    "weight_per_piece_t": 210,
+    "total_weight_t": 210,
+    "volume_per_piece_m3": 182.16,
+    "freight_tons_per_piece": 210,
+    "total_freight_tons": 210,
+    "pre_carriage": "Road",
+    "collect_from": "Changwon",
+    "port_of_loading": "Ulsan",
+    "port_of_discharge": "Jebel Ali",
+    "cargo_ready_date": "2027-02-15",
+    "laycan_start": null,
+    "laycan_end": null,
+    "freight_terms": "Liner terms",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Katrin Sommerfeld",
+    "contact_company": "Rheintal Trafowerk GmbH",
+    "contact_phone": "+49 211 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": ["laycan_start", "laycan_end"],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Laycan is not given. The ready date (15 Feb 2027) must not be turned into a laycan."
+}

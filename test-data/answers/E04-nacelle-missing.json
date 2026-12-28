@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E04",
+  "variation": "missing",
+  "source_row": 7,
+  "expected": {
+    "cargo_name": "Wind turbine nacelle",
+    "pieces": 3,
+    "length_m": 14,
+    "width_m": 4.3,
+    "height_m": 4.2,
+    "weight_per_piece_t": null,
+    "total_weight_t": null,
+    "volume_per_piece_m3": 252.84,
+    "freight_tons_per_piece": null,
+    "total_freight_tons": null,
+    "pre_carriage": "Road",
+    "collect_from": "Bremen",
+    "port_of_loading": "Bremerhaven",
+    "port_of_discharge": "Taichung",
+    "cargo_ready_date": "2027-03-15",
+    "laycan_start": "2027-03-20",
+    "laycan_end": "2027-03-31",
+    "freight_terms": "Liner terms",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Femke Janssen",
+    "contact_company": "Weserwind Komponenten GmbH",
+    "contact_phone": "+49 421 000 0000"
+  },
+  "calculated_not_stated": ["volume_per_piece_m3"],
+  "missing_fields": ["weight_per_piece_t"],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Weight is not given and must not be guessed. Total weight and freight tons cannot be calculated without it; volume (252.84 m³ per piece) must not be reported as the freight tons."
+}

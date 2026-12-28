@@ -1,0 +1,76 @@
+{
+  "enquiry_id": "E05",
+  "fields": {
+    "cargo_name": "steel coil",
+    "pieces": null,
+    "length_m": 1.8,
+    "width_m": 1.8,
+    "height_m": 1.6,
+    "weight_per_piece_t": 22,
+    "pre_carriage": "Rail",
+    "collect_from": "Liège",
+    "stowage": null,
+    "stackable": null,
+    "dangerous_goods": null,
+    "loading_method": "Ship's gear",
+    "total_weight_t": null,
+    "volume_per_piece_m3": 5.184,
+    "freight_tons_per_piece": 22,
+    "total_freight_tons": null,
+    "port_of_loading": "Ghent",
+    "port_of_discharge": "Alexandria",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "incoterm": "CFR",
+    "contact_name": "Oliver Dahm",
+    "contact_company": "Dahm Stahlkontor GmbH",
+    "contact_phone": "+49 203 000 0000"
+  },
+  "calculated_not_stated": [
+    "volume_per_piece_m3",
+    "freight_tons_per_piece"
+  ],
+  "missing_fields": [
+    "pieces",
+    "stowage",
+    "stackable",
+    "dangerous_goods"
+  ],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "steel coils",
+    "length_m": "1.8 x 1.8 x 1.6 m",
+    "width_m": "1.8 x 1.8 x 1.6 m",
+    "height_m": "1.8 x 1.8 x 1.6 m",
+    "weight_per_piece_t": "weighs 22 t",
+    "pre_carriage": "Please include the rail leg Liège - Ghent",
+    "collect_from": "warehouse in Liège",
+    "loading_method": "loading with ship's gear",
+    "port_of_loading": "Ghent",
+    "port_of_discharge": "Alexandria, Egypt",
+    "cargo_ready_date": "ready from 1 March 2027",
+    "laycan_start": "Laycan is 5-15 March 2027",
+    "laycan_end": "Laycan is 5-15 March 2027",
+    "freight_terms": "Basis FIO",
+    "incoterm": "CFR Alexandria",
+    "contact_name": "Oliver Dahm",
+    "contact_company": "Dahm Stahlkontor GmbH",
+    "contact_phone": "+49 203 000 0000"
+  },
+  "missing_details_request": "Dear Oliver Dahm,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- the number of pieces\n- whether the cargo may be carried on deck\n- whether the cargo can be stacked\n- whether the cargo contains dangerous goods\n\nKind regards,\nNord Cargo",
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 1331,
+    "output_tokens": 1254,
+    "seconds": 31.1,
+    "cost_usd": 0
+  }
+}

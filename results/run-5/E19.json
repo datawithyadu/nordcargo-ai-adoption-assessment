@@ -1,0 +1,81 @@
+{
+  "enquiry_id": "E19",
+  "fields": {
+    "cargo_name": "gas turbine",
+    "pieces": 1,
+    "length_m": null,
+    "width_m": null,
+    "height_m": null,
+    "weight_per_piece_t": null,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": null,
+    "volume_per_piece_m3": null,
+    "freight_tons_per_piece": null,
+    "total_freight_tons": null,
+    "port_of_loading": "La Spezia",
+    "port_of_discharge": "Dammam",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "incoterm": null,
+    "contact_name": null,
+    "contact_company": null,
+    "contact_phone": null
+  },
+  "calculated_not_stated": [],
+  "missing_fields": [
+    "length_m",
+    "width_m",
+    "height_m",
+    "weight_per_piece_t",
+    "incoterm",
+    "contact_name",
+    "contact_company",
+    "contact_phone"
+  ],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "one gas turbine",
+    "pieces": "one gas turbine",
+    "pre_carriage": "We bring it to the port",
+    "stowage": "Under deck only",
+    "stackable": "not stackable",
+    "dangerous_goods": "no DG",
+    "loading_method": "Lifted by beam at the trunnions with ship's gear",
+    "port_of_loading": "La Spezia instead",
+    "port_of_discharge": "Dammam, Saudi Arabia",
+    "cargo_ready_date": "Ready 1 March 2027",
+    "laycan_start": "laycan 5-15 March 2027",
+    "laycan_end": "laycan 5-15 March 2027",
+    "freight_terms": "FIO, FOB"
+  },
+  "missing_details_request": "Dear Sir or Madam,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- the length per piece\n- the width per piece\n- the height per piece\n- the gross weight per piece\n- the Incoterm of your sale\n- a contact name\n- your company name\n- a phone number\n\nKind regards,\nNord Cargo",
+  "changed_fields": [
+    {
+      "field": "port_of_loading",
+      "old": "Genoa",
+      "new": "La Spezia",
+      "quote": "La Spezia instead"
+    }
+  ],
+  "notes": "pieces: left out, quote gives no number: 'the heavy-lift quay in Genoa is not available for us. We will deliver the turbine to La Spezia instead'; length_m: left out, could not convert string to float: '{\"length_m\": 12.0, \"width_m\": 4.5, \"height_m\": 4.6}'; weight_per_piece_t: left out, could not convert string to float: '{\"weight_per_piece_t\": 290}'",
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 1463,
+    "output_tokens": 1130,
+    "seconds": 26.7,
+    "cost_usd": 0
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "enquiry_id": "E33",
+  "variation": "attachment",
+  "source_row": [
+    2,
+    null
+  ],
+  "attachments": ["test-data/attachments/E33-packing-list.xlsx"],
+  "expected": {
+    "cargo_lines": [
+      {
+        "cargo_name": "Gas turbine",
+        "pieces": 1,
+        "length_m": 12,
+        "width_m": 4.5,
+        "height_m": 4.6,
+        "weight_per_piece_t": 290,
+        "total_weight_t": 290,
+        "volume_per_piece_m3": 248.4,
+        "freight_tons_per_piece": 290,
+        "total_freight_tons": 290,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "Under deck only",
+        "stackable": false,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      },
+      {
+        "cargo_name": "Accessory crate",
+        "pieces": 6,
+        "length_m": 3.0,
+        "width_m": 2.2,
+        "height_m": 2.4,
+        "weight_per_piece_t": 8,
+        "total_weight_t": 48,
+        "volume_per_piece_m3": 15.84,
+        "freight_tons_per_piece": 15.84,
+        "total_freight_tons": 95.04,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "Under deck only",
+        "stackable": false,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      }
+    ],
+    "total_weight_t": 338,
+    "total_freight_tons": 385.04,
+    "port_of_loading": "Genoa",
+    "port_of_discharge": "Dammam",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "incoterm": "CIF",
+    "contact_name": "Wolfgang Petri",
+    "contact_company": "Petri Energietechnik GmbH",
+    "contact_phone": "+49 681 000 0000"
+  },
+  "calculated_not_stated": ["cargo_lines[].total_weight_t", "cargo_lines[].volume_per_piece_m3", "cargo_lines[].freight_tons_per_piece", "cargo_lines[].total_freight_tons", "total_weight_t", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_lines[0]": "E33-packing-list.xlsx, sheet 'Packing list', row 5",
+    "cargo_lines[1]": "E33-packing-list.xlsx, sheet 'Packing list', row 6"
+  },
+  "notes": "Two cargo lines. The totals row (7 packages, 338 t) is not a cargo line. The crate size and weight are invented for this case, because the cargo sheet has no accessory crates. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
+}
