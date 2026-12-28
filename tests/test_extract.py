@@ -1,4 +1,4 @@
-"""Tests for extract.py. No API calls: a fake transport answers the SDK's requests.
+"""Tests for extract.py. The model is not called: a stand-in answers.
 
 Run: python -m unittest discover tests
 """
@@ -8,9 +8,6 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
-
-import anthropic
-import httpx2
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import evaluate as ev
@@ -31,18 +28,16 @@ def reply_for(case):
     return {"facts": facts, "urgent": False, "urgency_reason": "", "referenced_enquiries": []}
 
 
-def fake_client(reply, stop_reason="end_turn", seen=None):
-    def answer(request):
+def fake_ollama(reply, done_reason="stop", seen=None, tokens=2000):
+    def call(path, body=None):
+        if path == "/api/tags":
+            return {"models": [{"name": ex.MODEL, "digest": "0123456789abcdef"}]}
         if seen is not None:
-            seen.append(json.loads(request.content))
-        text = reply if isinstance(reply, str) else json.dumps(reply)
-        return httpx2.Response(200, json={
-            "id": "msg_test", "type": "message", "role": "assistant", "model": ex.MODEL,
-            "content": [{"type": "thinking", "thinking": "", "signature": "x"}, {"type": "text", "text": text}],
-            "stop_reason": stop_reason, "stop_sequence": None,
-            "usage": {"input_tokens": 2000, "output_tokens": 1000}})
-    return anthropic.Anthropic(api_key="test", http_client=anthropic.DefaultHttpxClient(
-        transport=httpx2.MockTransport(answer)))
+            seen.append(body)
+        return {"message": {"content": reply if isinstance(reply, str) else json.dumps(reply)},
+                "done_reason": done_reason, "prompt_eval_count": tokens, "eval_count": 1000,
+                "total_duration": 2_500_000_000}
+    return call
 
 
 def build(case, change=None):
@@ -105,49 +100,39 @@ class Records(unittest.TestCase):
 
 
 class Calls(unittest.TestCase):
-    def run_case(self, *args, max_usd=1.0, **kwargs):
+    def run_case(self, *args, **kwargs):
         with tempfile.TemporaryDirectory() as folder, mock.patch("builtins.print"):
-            enquiries = {"E01": ex.read_enquiry("E01")}
-            spent, failures = ex.run(fake_client(*args, **kwargs), "t", enquiries, max_usd, Path(folder))
+            failures = ex.run("t", {"E01": ex.read_enquiry("E01")}, fake_ollama(*args, **kwargs), Path(folder))
             path = Path(folder, "t", "E01.json")
-            return spent, failures, json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+            return failures, json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
     def test_request_and_result(self):
         seen = []
-        spent, failures, record = self.run_case(reply_for("E01"), seen=seen)
+        failures, record = self.run_case(reply_for("E01"), seen=seen)
         self.assertEqual((failures, len(seen)), (0, 1))
-        self.assertEqual(seen[0]["model"], "claude-haiku-5-5")
-        self.assertEqual(seen[0]["output_config"]["format"]["type"], "json_schema")
-        self.assertAlmostEqual(spent, 0.0007)
-        self.assertEqual(record["usage"]["cost_usd"], 0.0007)
+        self.assertEqual(seen[0]["format"], ex.SCHEMA)
+        self.assertEqual(record["usage"], {"model": ex.MODEL, "version": "0123456789ab", "input_tokens": 2000,
+                                           "output_tokens": 1000, "seconds": 2.5})
 
     def test_answer_sheet_is_never_sent(self):
         text = json.dumps(ex.request_for(ex.read_enquiry("E02")), ensure_ascii=False)
         self.assertNotIn(ANSWERS["E02"]["notes"], text)
 
     def test_unusable_replies_are_failures(self):
-        for reply, stop in ((reply_for("E01"), "max_tokens"), ("", "refusal"), ("{cut", "end_turn")):
-            _, failures, record = self.run_case(reply, stop)
-            self.assertEqual((failures, record), (1, None))
+        for reply, reason, tokens in ((reply_for("E01"), "length", 2000), ("{cut", "stop", 2000),
+                                      (reply_for("E01"), "stop", 7500)):
+            self.assertEqual(self.run_case(reply, reason, tokens=tokens), (1, None))
 
-    def test_limit_stops_before_the_call(self):
-        seen = []
-        self.run_case(reply_for("E01"), seen=seen, max_usd=0.0001)
-        self.assertEqual(seen, [])
+    def test_missing_model(self):
+        with self.assertRaises(ex.ModelError):
+            ex.model_version(lambda path: {"models": []})
 
-    def test_no_client_without_run_option(self):
-        with mock.patch.object(sys, "argv", ["extract.py", "unit-test"]), mock.patch("builtins.print"), \
-                mock.patch.object(ex.anthropic, "Anthropic") as made:
-            self.assertEqual(ex.main(), 0)
-        made.assert_not_called()
+    def test_ollama_not_running(self):
+        with mock.patch.object(ex, "OLLAMA", "http://127.0.0.1:9"), self.assertRaises(ex.ModelError):
+            ex.call_ollama("/api/tags")
 
-    def test_env_file(self):
-        with tempfile.TemporaryDirectory() as folder, mock.patch.dict("os.environ", clear=True):
-            path = Path(folder, ".env")
-            path.write_text('OTHER=1\nANTHROPIC_API_KEY="abc"\n', encoding="utf-8")
-            ex.load_env(path)
-            self.assertEqual(ex.os.environ["ANTHROPIC_API_KEY"], "abc")
-            self.assertNotIn("OTHER", ex.os.environ)
+    def test_only_this_computer(self):
+        self.assertTrue(ex.OLLAMA.startswith("http://127.0.0.1:"))
 
 
 if __name__ == "__main__":

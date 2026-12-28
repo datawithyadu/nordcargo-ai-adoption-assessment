@@ -32,8 +32,8 @@ every value, for a chartering manager to review.
 - Small steps; one commit per step with a clear message.
 - Draft at most 5 enquiries per step, then stop so Yadu can check every answer sheet.
 - Ask before adding any dependency.
-- The API key lives in `.env` (never committed). Keep run costs low: cheapest suitable model for
-  drafting, a spending cap on the API account.
+- The prototype uses an open model that runs locally with Ollama (`qwen3.5:4b`, Apache 2.0). No API key,
+  no cost per run, and no data leaves the computer. Ask before switching to a hosted model.
 
 ## Prototype stages (agreed order)
 1. Test set (this folder) → 2. SPEC.md → 3. evaluate.py (scores against the answer sheets)
