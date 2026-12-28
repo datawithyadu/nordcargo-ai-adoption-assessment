@@ -2,9 +2,9 @@
 
 **Where can AI shorten the time to a first quotation in breakbulk chartering, is it worth it, and how do we adopt it safely?**
 
-> **Fictional case study.** Nord Cargo is a made-up company built to be realistic. Every number is tagged in [`assumptions-log.md`](assumptions-log.md) and stays an assumption until it is validated with an industry practitioner. See [Limitations](#limitations).
+> **Fictional case study.** Nord Cargo is a made-up company built to be realistic. Every number about the company is an assumption until it is validated with an industry practitioner; an assumptions log will follow. See [Limitations](#limitations).
 
-**Author:** Yadukrishnan M, Business Analyst · **Status:** Phase 1, Discovery · **Started:** December 2026
+**Author:** Yadukrishnan M, Business Analyst · **Status:** Phase 1, Discovery · Prototype finished and evaluated · **Started:** December 2026
 
 ---
 
@@ -14,7 +14,34 @@ Find the AI use cases that best shorten **time to first quotation** at Nord Carg
 
 **Target for the recommended solution:** a first quotation within **48 hours** for **80%** of workable enquiries (today: several days; assumption), with no loss of safety checks.
 
-The assessment is **solution-neutral**: use cases are ranked first, and only the top-ranked one becomes the pilot.
+The assessment is **solution-neutral**: use cases are ranked first, and only the top-ranked one becomes the pilot. One candidate was built early, as a feasibility test. It gets no head start: the scoring in Phase 2 can still reject it.
+
+## Prototype: from enquiry to draft record
+
+An AI step reads a shipper's enquiry (email, thread, packing list or drawing) and fills the quotation fields with a source quote for each value. Ordinary code checks the quotes, calculates the freight tons, flags gaps and contradictions, and drafts the question to the shipper. **A chartering manager reviews every record; the tool never sends or books anything.**
+
+| Test with Claude Opus 5.6 | Stated fields correct | Invented values, missed contradictions, hidden instructions followed |
+|---|---|---|
+| 37 enquiries used while building the tool | 99.7% | 0 |
+| 8 enquiries kept back for one final test | 100% | 0 |
+
+**This does not show that it is ready for real use.** All enquiries are made up, the tests and the tool come from the same project, and time savings were not measured. Method, mistakes, costs, a later correction of the test data and all limits: [`EVALUATION.md`](EVALUATION.md). Rules: [`SPEC.md`](SPEC.md).
+
+**See the demo** (Windows; four saved results, no API key needed):
+
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\streamlit run app.py
+```
+
+"Try your own email" in the demo reads a new, made-up email live. It needs an Anthropic API key in `.env`, costs about USD 0.05 per email and works only on your own computer. Never paste a real enquiry.
+
+**Run the automated tests** (no API key needed):
+
+```
+.venv\Scripts\python -m unittest discover tests
+```
 
 ## The company
 
@@ -84,25 +111,32 @@ AI adoption depends on data. Open questions for Phase 1:
 | 3 · Business case | To-be process, costs, benefits, ROI and payback (best, expected, worst), sensitivity check | `03-business-case/` |
 | 4 · Risk & compliance | GDPR, EU AI Act classification, human-in-the-loop points, risk register | `04-risk/` |
 | 5 · Pilot & adoption | Pilot scope, KPIs and go/no-go rule, change and training plan, rollout, adoption tracking | `05-adoption/` |
-| 6 · Packaging | Findings story, 10-slide summary deck, retro | Results section, `deck/` |
+| 6 · Packaging | Findings story, 10-slide summary deck, retro | "Results of the assessment" section, `deck/` |
 
 ## Repository structure
 
 ```
 nordcargo-ai-adoption-assessment/
 ├── README.md
-├── decisions-log.md        # what I decided, why, and what I dropped
-├── assumptions-log.md      # every number: value, source or assumption, how to validate
-├── 01-discovery/
-├── 02-use-cases/
-├── 03-business-case/
-├── 04-risk/
-└── 05-adoption/
+├── EVALUATION.md       # results, mistakes, costs and limits of the prototype
+├── SPEC.md             # rules and targets of the prototype
+├── CLAUDE.md           # working rules for the AI coding assistant
+├── app.py              # demo page
+├── extract.py          # AI step: lists facts with quotes
+├── record.py           # checks, contradictions, calculations, draft reply
+├── attachments.py      # packing lists and drawings
+├── evaluate.py         # scores results against the answer sheets
+├── requirements.txt
+├── test-data/          # 45 made-up enquiries with answer sheets
+├── results/            # saved results of every test run
+└── tests/              # automated tests
 ```
+
+**Planned for the case study:** `assumptions-log.md` (every number: value, source or assumption, how to validate), `decisions-log.md` (what I decided, why, and what I dropped), and the folders `01-discovery/` to `05-adoption/` and `deck/` from the table above.
 
 ## Guiding principles
 
-- **Solution-neutral.** Rank the use cases before choosing anything to build.
+- **Solution-neutral.** Rank the use cases before choosing the pilot.
 - **The human stays the judge.** AI prepares and flags; people decide, especially on safety and the final rate.
 - **Measured, not assumed.** Every number is a source or a labelled assumption, and assumptions get validated.
 - **Adoption over technology.** A tool people don't use saves nothing; the change plan matters as much as the build.
@@ -113,26 +147,12 @@ nordcargo-ai-adoption-assessment/
 - All volumes, hours and values are assumptions until checked. A chartering manager has been contacted for validation (pending).
 - The business case uses freight revenue, not margin; margin data would make it more precise.
 
-## Prototype: from enquiry to draft record
-
-A candidate for the pilot, built early to see whether the idea works. It still has to be confirmed by the use-case scoring in Phase 2. An AI step reads a shipper's enquiry (email, thread, packing list or drawing) and fills the quotation fields with a source quote for each value. Ordinary code checks the quotes, calculates the freight tons, flags gaps and contradictions, and drafts the question to the shipper. A chartering manager reviews every record.
-
-**Result:** on 45 made-up enquiries, 8 of them kept back for one final test, it met all its targets. That does not show it is ready for real use. Method, mistakes, costs and limits: [`EVALUATION.md`](EVALUATION.md). Rules: [`SPEC.md`](SPEC.md).
-
-**See the demo** (Windows; saved results, no API key needed):
-
-```
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\streamlit run app.py
-```
-
-"Try your own email" in the demo reads a new, made-up email live. It needs an Anthropic API key in `.env`, costs about USD 0.05 per email and works only on your own computer. Never paste a real enquiry.
-
 ## What comes next
 
-The top-ranked use case from Phase 2 becomes a pilot prototype, measured against the KPIs from this assessment. Expected candidate: automating the rule-based checks and flagging missing enquiry information, to be confirmed by the scoring.
+1. Write the assumptions log, so that every number in this README has a source or a way to validate it.
+2. Finish the discovery: process map, pain points, baseline numbers and the practitioner check.
+3. Score the use cases. The prototype above is one candidate; the top-ranked use case becomes the pilot, measured against the KPIs from this assessment.
 
-## Results
+## Results of the assessment
 
 *To be added after Phase 6: findings, recommendation and the summary deck.*
