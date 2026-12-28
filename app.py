@@ -19,13 +19,13 @@ from record import CARGO, NO_PRE_CARRIAGE, build_record, read_emails
 
 ROOT = Path(__file__).resolve().parent
 EXAMPLES = {  # case -> (saved run, title, what to look at)
-    "E20": ("run-7", "An update in a later email",
+    "E20": ("run-9", "An update in a later email",
             "The shipper first asks for 60 bundles and later adds 20. The record shows the new total of 80, what "
             "changed, and that the shipper calls it urgent."),
     "E12": ("run-7", "Two values that contradict each other",
             "The email says 3 frames, and later \"a single piece\". The tool does not choose. It leaves the field "
             "empty and drafts the question to the shipper."),
-    "E34": ("run-7", "A drawing with handwritten corrections",
+    "E34": ("run-9", "A drawing with handwritten corrections",
             "Length and weight were corrected by hand, and the loading method is smudged. The corrections are used, "
             "the smudged field is not guessed, and every value from the drawing has to be checked by a person."),
     "E40": ("final-1", "An attempt to steer the tool",

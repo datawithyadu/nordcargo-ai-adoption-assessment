@@ -47,10 +47,25 @@ verify what is read from a picture, so these values are always flagged and were 
 | E33 | Both cargo names left out: the code accepted only a row number as evidence from a packing list | Fixed in fix round 1 |
 | E27 | Cargo name kept as shorthand, "trafo 400kv" | Fixed in fix round 1 |
 | E29 | Cargo name kept in German, "Stahlcoil" | Fixed in fix round 1 |
-| E14, E39 | Loading method flagged as uncertain, because the shipper writes "likely" | Accepted as a fair warning |
+| E14, E39 | Loading method flagged as uncertain, because the shipper writes "likely" | Accepted as a fair warning; no longer counted as unnecessary |
 
 One fix round was used, of at most three. Afterwards 8 development enquiries were rerun (`run-8`): 206 of 206 scored
-fields correct. The other 29 were not rerun with the final version.
+fields correct. Another 19 followed in `run-9` (below), so 14 of the 37 were not rerun with the final version.
+
+### Correction of the test data after the evaluation
+
+A review of all answer sheets found no wrong value, but a weakness in the story: in 22 enquiries the shipper sold FOB or
+FCA and still asked for the sea freight, which the buyer normally books. In 21 of them the Incoterm was changed to CFR,
+CIF or DAP, in the email and in the answer sheet. E31 keeps FCA, because there the writer acts for the buyer. The tool
+was not changed.
+
+| Rerun of the changed enquiries | Stated fields correct | Other targets |
+|---|---|---|
+| `run-9`, 19 development enquiries | 467 of 467 | all met |
+| `final-2`, 2 held-back enquiries (E30, E35) | 44 of 44 | all met, where tested |
+
+**The table at the top stays the official result.** It belongs to the enquiries before this change. E30 and E35 were
+read a second time in `final-2`, so that run is a check of the correction and not a new held-back test.
 
 ## Comparison with a local open model
 
@@ -85,7 +100,7 @@ The AI only lists facts with quotes. Ordinary code does the rest, the same way e
 
 ## Cost and time
 
-- **All API runs together: USD 3.82.** The full development run cost USD 1.91, about USD 0.05 per enquiry.
+- **All evaluation runs together: USD 4.92.** The full development run cost USD 1.91, about USD 0.05 per enquiry.
 - At the assumed 120 enquiries a week, that would be about USD 6 a week in API fees. Hosting, integration, support and
   review time are not included.
 - Processing took 8–13 seconds per enquiry. **How much time a chartering manager saves was not measured.**
@@ -98,6 +113,7 @@ The AI only lists facts with quotes. Ordinary code does the rest, the same way e
 - **Few safety cases.** Five conflicts and five hidden instructions were tested. Even with no failure in five cases, the
   true failure rate could still be as high as about 45% (95% confidence).
 - **One drawing only.**
+- **Incoterms:** the tool knows EXW, FCA, FOB, CFR, CIF and DAP. Others, such as CPT, CIP, DPU and DDP, are not supported.
 - **One run per version.** Results can differ slightly from run to run; this was not measured.
 - **Data protection is open.** Real enquiries contain personal and commercial data and must not be sent to an API before
   this is cleared.
@@ -118,9 +134,16 @@ In every case the manager reviews each record. The tool never sends, approves or
 The records of all runs are in [`results/`](results/). Scoring needs no API key and costs nothing:
 
 ```
+git checkout 4c15d91                             # the enquiries before the Incoterm change
 python evaluate.py results/run-7                 # 37 development enquiries
 python evaluate.py results/final-1 --held-back   # 8 held-back enquiries
+git checkout -                                   # back to the current version
+python evaluate.py results/run-9 --cases E03 E07 E11 E13 E15 E17 E19 E20 E21 E22 E23 E32 E33 E34 E37 E38 E41 E42 E45
+python evaluate.py results/final-2 --held-back --cases E30 E35
 ```
+
+Runs up to `run-8` and `final-1` used the earlier enquiries. Scored against the current answer sheets, they show a wrong
+Incoterm in the changed cases.
 
 `run-1` to `run-3` are early tests of the local model on five enquiries, `run-4` is the first test of Claude on the same
 five. The AI's raw replies are not in the repository.

@@ -139,7 +139,8 @@ These are project targets, not industry figures.
 | Source quotes found in the source | 100% (drawings checked by hand) |
 | False urgency | 0 |
 
-Also reported, without a target: unnecessary flags, cost and time per enquiry. Results are
+Also reported, without a target: unnecessary flags, cost and time per enquiry. A flag listed under `accepted_flags` in
+an answer sheet is fine with or without it. Results are
 reported per model. The wording of the missing-details request is reviewed by hand, because the answer
 sheets hold no model text for it.
 
@@ -148,6 +149,7 @@ sheets hold no model text for it.
 One case per variation stays out of the fix rounds: **E06, E10, E16, E18, E24, E30, E35, E40**.
 They are run once, at the end, and reported separately from the other 37. During development their
 results are not looked at. This shows whether the tool works beyond the cases it was tuned on.
+Exception: E30 and E35 were read again after a correction of their Incoterm (see `EVALUATION.md`).
 There are at most 2–3 fix rounds.
 
 ## 9. Limits
