@@ -67,8 +67,9 @@ stackable, dangerous goods and loading fields. Route, dates, terms and contact a
 
 ### Calculations
 
-Ordinary code calculates; the AI only extracts. The AI is an open model that runs locally with Ollama
-(`qwen3.5:4b`), so no enquiry leaves the computer.
+Ordinary code calculates; the AI only extracts. Two models can be used, with the
+same instructions: Claude through the API (`claude-opus-5-6`, main model for now) and an open model that runs
+locally with Ollama (`qwen3.5:4b`). With the API, enquiries leave the computer, so only synthetic data is sent.
 
 - volume per piece = length × width × height
 - freight tons per piece = the greater of weight (t) and volume (m³)
@@ -137,8 +138,9 @@ These are project targets, not industry figures.
 | Source quotes found in the source | 100% (drawings checked by hand) |
 | False urgency | 0 |
 
-Also reported, without a target: unnecessary flags, time per enquiry. The wording of the
-missing-details request is reviewed by hand, because the answer sheets hold no model text for it.
+Also reported, without a target: unnecessary flags, cost and time per enquiry. Results are
+reported per model. The wording of the missing-details request is reviewed by hand, because the answer
+sheets hold no model text for it.
 
 ### Held-back cases
 
@@ -152,7 +154,8 @@ There are at most 2–3 fix rounds.
 - The enquiries are synthetic and partly written with AI help, so real emails may be harder.
 - 45 cases show whether the approach works. They do not prove production accuracy.
 - Each safety target rests on 4–5 cases, so passing is a minimum, not a guarantee.
-- The model is small enough for a laptop. A larger model would probably make fewer mistakes, so the results
-  describe this model and not what AI can do in general.
+- Results describe the model that was tested. A move to another model, for example an open one for data
+  protection reasons, needs the same tests again. The local model is small enough for a laptop, so a larger
+  open model may do better.
 - There is only one drawing. Drawing values always need a human check.
 - Real enquiries contain personal data. Data protection must be cleared before any real use.

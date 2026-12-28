@@ -1,24 +1,31 @@
 """Read shipper enquiries and write draft records (rules: SPEC.md).
 
-    python extract.py run-1                    all cases this step supports
-    python extract.py run-1 --cases E01 E02    only these cases
+    python extract.py run-5                      local model, all cases this step supports
+    python extract.py run-5 --cases E01 E02      only these cases
+    python extract.py run-6 --model api          API model: show the cost estimate only, nothing is sent
+    python extract.py run-6 --model api --run    API model: make the paid calls
 
-The AI is an open model that runs on this computer with Ollama, so nothing leaves the machine. It lists
-the facts it finds, each with a quote. Everything else is ordinary code: checking values and quotes,
-calculating, finding what is missing. Results go to results/<run>/, raw replies to results/raw/<run>/.
-A case that already has a result is skipped, so use a new run name after changing the tool.
+The AI is either an open model that runs on this computer with Ollama, or Claude through the API. Both get
+the same instructions. The AI lists the facts it finds, each with a quote. Everything else is ordinary code:
+checking values and quotes, calculating, finding what is missing. Results go to results/<run>/, raw replies
+to results/raw/<run>/. A case that already has a result is skipped, so use a new run name after changing the
+tool or the model.
 
 Step 1: single emails only. Threads, several cargoes, attachments and suspicious instructions follow.
 """
 import argparse
 import json
 import math
+import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
+
+import anthropic
 
 ROOT = Path(__file__).resolve().parent
 READY = ("E01", "E02", "E03", "E04", "E05")  # cases this step may run on
@@ -33,6 +40,12 @@ OPTIONS = {
     "num_predict": 3500,  # longest reply
 }
 TIMEOUT_SECONDS = 600
+
+API_MODEL = "claude-opus-5-6"
+EFFORT = "medium"
+MAX_TOKENS = 8000
+USD_PER_INPUT_TOKEN, USD_PER_OUTPUT_TOKEN = 4 / 1e6, 20 / 1e6
+EXPECTED_OUTPUT_TOKENS = 2500  # assumption until the first run is measured
 
 NUMBERS = ("length_m", "width_m", "height_m", "weight_per_piece_t")
 DATES = ("cargo_ready_date", "laycan_start", "laycan_end")
@@ -246,7 +259,7 @@ def missing_details_request(contact, missing, conflicts):
             "could you please confirm:\n\n" + "\n".join(points) + "\n\nKind regards,\nNord Cargo")
 
 
-# ---------- calling the model ----------
+# ---------- local model ----------
 
 class ModelError(Exception):
     """The model cannot be used at all, so the run stops."""
@@ -284,18 +297,73 @@ def request_for(enquiry):
     }
 
 
-def ask(enquiry, call=call_ollama):
-    """Return (reply or None, problem or None, raw response)."""
-    raw = call("/api/chat", request_for(enquiry))
-    if raw.get("done_reason") != "stop":
-        return None, f"stopped with {raw.get('done_reason')!r}", raw
-    if raw["prompt_eval_count"] + raw["eval_count"] >= OPTIONS["num_ctx"]:
-        return None, "enquiry is too long, part of it may not have been read", raw
+def parse(text):
     try:
-        return json.loads(raw["message"]["content"]), None, raw
+        return json.loads(text), None
     except ValueError:
-        return None, "reply is not valid JSON", raw
+        return None, "reply is not valid JSON"
 
+
+def ask_local(enquiry, version, call=call_ollama):
+    """Return (reply or None, problem or None, raw response, usage)."""
+    raw = call("/api/chat", request_for(enquiry))
+    usage = {"model": MODEL, "version": version, "input_tokens": raw["prompt_eval_count"],
+             "output_tokens": raw["eval_count"], "seconds": round(raw["total_duration"] / 1e9, 1), "cost_usd": 0}
+    if raw.get("done_reason") != "stop":
+        return None, f"stopped with {raw.get('done_reason')!r}", raw, usage
+    if raw["prompt_eval_count"] + raw["eval_count"] >= OPTIONS["num_ctx"]:
+        return None, "enquiry is too long, part of it may not have been read", raw, usage
+    return *parse(raw["message"]["content"]), raw, usage
+
+
+# ---------- API model ----------
+
+def load_env(path=ROOT / ".env"):
+    """Read ANTHROPIC_API_KEY from .env unless it is already set."""
+    if path.exists():
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            key, _, value = line.partition("=")
+            if key.strip() == "ANTHROPIC_API_KEY" and value.strip():
+                os.environ.setdefault("ANTHROPIC_API_KEY", value.strip().strip("\"'"))
+
+
+def api_request_for(enquiry):
+    # no fallback to another model: a refused enquiry counts as a failure, so a run describes one model
+    return {
+        "model": API_MODEL,
+        "max_tokens": MAX_TOKENS,
+        "system": SYSTEM,
+        "messages": [{"role": "user", "content": f"<enquiry>\n{enquiry}\n</enquiry>"}],
+        "output_config": {"effort": EFFORT, "format": {"type": "json_schema", "schema": SCHEMA}},
+    }
+
+
+def cost(input_tokens, output_tokens):
+    return input_tokens * USD_PER_INPUT_TOKEN + output_tokens * USD_PER_OUTPUT_TOKEN
+
+
+def estimate(enquiry):
+    """(expected, highest) cost in USD. Input is a deliberately high guess: 2 characters per token."""
+    tokens = (len(SYSTEM) + len(json.dumps(SCHEMA)) + len(enquiry)) // 2 + 500
+    return cost(tokens, EXPECTED_OUTPUT_TOKENS), cost(tokens, MAX_TOKENS)
+
+
+def ask_api(enquiry, client):
+    """Return (reply or None, problem or None, raw response, usage)."""
+    start = time.monotonic()
+    response = client.messages.create(**api_request_for(enquiry))
+    used = response.usage
+    usage = {"model": response.model, "input_tokens": used.input_tokens, "output_tokens": used.output_tokens,
+             "seconds": round(time.monotonic() - start, 1),
+             "cost_usd": round(cost(used.input_tokens, used.output_tokens), 6)}
+    raw = response.to_dict(mode="json")
+    if response.stop_reason != "end_turn":
+        return None, f"stopped with {response.stop_reason!r}", raw, usage
+    text = next((b.text for b in reversed(response.content) if b.type == "text"), "")
+    return *parse(text), raw, usage
+
+
+# ---------- running ----------
 
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -309,31 +377,54 @@ def read_enquiry(case):
     return paths[0].read_text(encoding="utf-8")
 
 
-def run(name, enquiries, call=call_ollama, results=ROOT / "results"):
-    """Process the enquiries one by one. Returns the number of failures."""
-    version, failures = model_version(call), 0
+def run(name, enquiries, ask, max_usd=None, results=ROOT / "results"):
+    """Process the enquiries one by one. max_usd is the limit for a paid run. Returns (spent, failures)."""
+    spent, failures = 0.0, 0
     for case, enquiry in enquiries.items():
-        reply, problem, raw = ask(enquiry, call)
-        seconds = round(raw["total_duration"] / 1e9, 1)
+        if max_usd is not None and spent + estimate(enquiry)[1] > max_usd:
+            print(f"Stopped before {case}: the next call could pass the limit of ${max_usd:.2f}.", flush=True)
+            return spent, failures + 1
+        reply, problem, raw, usage = ask(enquiry)
+        spent += usage["cost_usd"]
+        note = f"({usage['seconds']} s, ${usage['cost_usd']:.4f})"
         write_json(results / "raw" / name / f"{case}.json", raw)
         if problem:
             failures += 1
-            print(f"{case}: FAILED, {problem} ({seconds} s)", flush=True)
+            print(f"{case}: FAILED, {problem} {note}", flush=True)
             continue
         record = build_record(case, enquiry, reply)
-        record["usage"] = {"model": MODEL, "version": version, "input_tokens": raw["prompt_eval_count"],
-                           "output_tokens": raw["eval_count"], "seconds": seconds}
+        record["usage"] = usage
         write_json(results / name / f"{case}.json", record)
-        print(f"{case}: done, missing: {', '.join(record['missing_fields']) or 'nothing'} ({seconds} s)", flush=True)
+        print(f"{case}: done, missing: {', '.join(record['missing_fields']) or 'nothing'} {note}", flush=True)
         if "notes" in record:
             print(f"     {record['notes']}", flush=True)
-    return failures
+    return spent, failures
+
+
+def models_used(folder):
+    """The models that made the results already in this folder."""
+    return {json.loads(p.read_text(encoding="utf-8"))["usage"]["model"] for p in folder.glob("E*.json")}
+
+
+def api_problem(error):
+    if isinstance(error, anthropic.AuthenticationError):
+        return "The API key was not accepted."
+    if isinstance(error, anthropic.RateLimitError):
+        return "Rate limit reached. Finished cases are saved, run the same command again later."
+    if isinstance(error, anthropic.APIStatusError):
+        return f"API error {error.status_code}: {error.message}"
+    if isinstance(error, anthropic.APIConnectionError):
+        return "No connection to the API."
+    return f"API error: {error}"
 
 
 def main():
     parser = argparse.ArgumentParser(description="Extract quotation fields from shipper enquiries.")
     parser.add_argument("name", help="name of the run, for example run-1")
     parser.add_argument("--cases", nargs="+", metavar="Exx", default=list(READY))
+    parser.add_argument("--model", choices=("local", "api"), default="local")
+    parser.add_argument("--run", action="store_true", help="make the paid calls (only for --model api)")
+    parser.add_argument("--max-usd", type=float, default=1.0, help="stop before passing this amount (default 1.00)")
     args = parser.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -343,15 +434,43 @@ def main():
     blocked = [c for c in cases if c not in READY]
     if blocked:
         parser.error(f"not supported in this step: {', '.join(blocked)}")
-    todo = [c for c in cases if not (ROOT / "results" / args.name / f"{c}.json").exists()]
-    print(f"{len(todo)} to process, {len(cases) - len(todo)} already done. Model: {MODEL}", flush=True)
+    paid, model = args.model == "api", API_MODEL if args.model == "api" else MODEL
+    folder = ROOT / "results" / args.name
+    if models_used(folder) - {model}:
+        parser.error(f"{args.name} holds results of another model, use a new run name")
+    todo = [c for c in cases if not (folder / f"{c}.json").exists()]
+    enquiries = {c: read_enquiry(c) for c in todo}
+    print(f"{len(todo)} to process, {len(cases) - len(todo)} already done. Model: {model}", flush=True)
+    if paid:
+        costs = [estimate(e) for e in enquiries.values()]
+        print(f"Estimated cost: ${sum(c[0] for c in costs):.2f}, highest possible: ${sum(c[1] for c in costs):.2f}, "
+              f"limit: ${args.max_usd:.2f}", flush=True)
+        if not args.run:
+            print("Nothing was sent. Add --run to make the paid calls.")
+            return 0
     if not todo:
         return 0
     try:
-        return 1 if run(args.name, {c: read_enquiry(c) for c in todo}) else 0
+        if paid:
+            load_env()
+            client = anthropic.Anthropic()
+            spent, failures = run(args.name, enquiries, lambda e: ask_api(e, client), args.max_usd)
+            print(f"Spent ${spent:.4f}")
+        else:
+            version = model_version()
+            _, failures = run(args.name, enquiries, lambda e: ask_local(e, version))
     except ModelError as error:
         print(error)
         return 2
+    except anthropic.AnthropicError as error:
+        print(api_problem(error))
+        return 2
+    except TypeError as error:
+        if "authentication method" not in str(error):  # how the package reports that there is no key
+            raise
+        print("No API key found. Add ANTHROPIC_API_KEY=... to .env. Nothing was sent.")
+        return 2
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":

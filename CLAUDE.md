@@ -32,8 +32,10 @@ every value, for a chartering manager to review.
 - Small steps; one commit per step with a clear message.
 - Draft at most 5 enquiries per step, then stop so Yadu can check every answer sheet.
 - Ask before adding any dependency.
-- The prototype uses an open model that runs locally with Ollama (`qwen3.5:4b`, Apache 2.0). No API key,
-  no cost per run, and no data leaves the computer. Ask before switching to a hosted model.
+- The prototype can use two models: Claude through the API (`claude-opus-5-6`, main model for now) and an open
+  model that runs locally with Ollama (`qwen3.5:4b`, Apache 2.0). Both get the same instructions and tests.
+- With the API, enquiries leave the computer, so it is for synthetic data only. The API key lives in `.env`
+  (never committed). Show the cost estimate and ask before a paid run.
 
 ## Prototype stages (agreed order)
 1. Test set (this folder) → 2. SPEC.md → 3. evaluate.py (scores against the answer sheets)
