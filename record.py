@@ -5,6 +5,8 @@ import re
 from datetime import date
 from html.parser import HTMLParser
 
+import attachments
+
 NUMBERS = ("length_m", "width_m", "height_m", "weight_per_piece_t")
 DATES = ("cargo_ready_date", "laycan_start", "laycan_end", "earliest_loading")
 CONTACT = ("contact_name", "contact_company", "contact_phone")
@@ -99,7 +101,7 @@ class _Html(HTMLParser):
 
 
 def read_emails(enquiry):
-    """Split a thread into its emails. Hidden text is taken out, so the AI never sees it."""
+    """Split a thread into its emails, with their attachments. Hidden text is taken out, so the AI never sees it."""
     emails = []
     for part in re.split(r"\n---[ \t]*\n(?=From:)", enquiry):
         hidden = ""
@@ -111,17 +113,25 @@ def read_emails(enquiry):
             part, hidden = "\n".join(x for x in lines if x), " ".join(" ".join(parser.hidden).split())
         sender = re.match(r"\s*From:(.*)", part)
         emails.append({"number": len(emails) + 1, "text": part.strip(), "hidden": hidden,
-                       "own": bool(sender) and "nord cargo" in sender[1].casefold()})
+                       "own": bool(sender) and "nord cargo" in sender[1].casefold(),
+                       "attachments": [attachments.load(name) for name in attachments.named_in(part)]})
     return emails
 
 
 def enquiry_text(enquiry):
-    """The text the AI gets."""
+    """The text the AI gets. Drawings are sent as pictures, see drawings()."""
     parts = []
     for email in read_emails(enquiry):
         sender = "Nord Cargo" if email["own"] else "shipper"
         parts.append(f'<email number="{email["number"]}" from="{sender}">\n{email["text"]}\n</email>')
+        for file in email["attachments"]:
+            parts.append(f'<attachment name="{file["name"]}" email="{email["number"]}">(picture)</attachment>'
+                         if file["drawing"] else attachments.as_text(file, email["number"]))
     return "<enquiry>\n" + "\n".join(parts) + "\n</enquiry>"
+
+
+def drawings(enquiry):
+    return [file for email in read_emails(enquiry) for file in email["attachments"] if file["drawing"]]
 
 
 # ---------- checking single values ----------
@@ -163,16 +173,22 @@ def equal(field, a, b):
 
 
 class Evidence:
-    """Accepts a fact only when its quote is in an email of the shipper, outside suspicious passages."""
+    """Accepts a fact only when the shipper's emails or attachments show it, outside suspicious passages."""
 
     def __init__(self, emails, suspicious):
-        self.problems, self.texts = [], {}
+        self.problems, self.texts, self.files = [], {}, {}
+        self.suspicious = [q for q in map(norm, suspicious) if q]
         for email in emails:
             if not email["own"]:
-                text = norm(email["text"])
-                for quote in filter(None, map(norm, suspicious)):
-                    text = text.replace(quote, " | ")
-                self.texts[email["number"]] = text
+                self.texts[email["number"]] = self.clean(email["text"])
+                for file in email["attachments"]:
+                    self.files[norm(file["name"])] = (email["number"], file)
+
+    def clean(self, text):
+        text = norm(text)
+        for quote in self.suspicious:
+            text = text.replace(quote, " | ")
+        return text
 
     def email_with(self, quote, number):
         quote = norm(quote)
@@ -184,8 +200,11 @@ class Evidence:
 
     def check(self, field, fact):
         """Return the checked fact, or None."""
-        quote, number = fact["quote"], self.email_with(fact["quote"], fact["email"])
+        quote = fact["quote"]
         try:
+            if fact["attachment"].strip():
+                return self.check_attachment(field, fact)
+            number = self.email_with(quote, fact["email"])
             if number is None:
                 raise ValueError(f"quote is not in the shipper's text: {quote!r}")
             if field == "pieces" and not COUNT.search(quote):
@@ -194,8 +213,28 @@ class Evidence:
         except ValueError as error:
             self.problems.append(f"{field}: left out, {error}")
             return None
+        return self.checked(fact, value, quote, number, False)
+
+    @staticmethod
+    def checked(fact, value, quote, number, drawing):
         return {"value": value, "quote": quote, "email": number, "approximate": fact["approximate"],
-                "cargo": fact.get("cargo", 0)}
+                "cargo": fact.get("cargo", 0), "drawing": drawing,
+                "attachment": bool(fact["attachment"].strip())}
+
+    def check_attachment(self, field, fact):
+        if norm(fact["attachment"]) not in self.files:
+            raise ValueError(f"the shipper sent no attachment {fact['attachment']!r}")
+        number, file = self.files[norm(fact["attachment"])]
+        value = convert(field, fact["value"])
+        if file["drawing"]:  # code cannot read it, so a person has to look
+            if not fact["quote"].strip():
+                raise ValueError(f"no text given for {file['name']}")
+            return self.checked(fact, value, f"{file['name']}: {fact['quote']}", number, True)
+        source, rows = attachments.find_rows(file, fact["quote"])
+        rows = [[self.clean(cell) for cell in row] for row in rows]
+        if not attachments.supported(field, value, rows):
+            raise ValueError(f"{fact['value']!r} is not in {source}")
+        return self.checked(fact, value, source, number, False)
 
 
 # ---------- from facts to one value per field ----------
@@ -209,7 +248,7 @@ def resolve(field, facts, first_email):
         if any(f["cargo"] for f in group):  # "all under deck, but the beams on deck": the special case counts
             group = [f for f in group if f["cargo"]]
         different = []
-        for new in sorted(group, key=lambda f: f["approximate"]):  # an exact value before an approximate one
+        for new in sorted(group, key=lambda f: (f["approximate"], f["drawing"])):  # the surest source first
             if not any(equal(field, new["value"], d["value"]) for d in different):
                 different.append(new)
         if fact and len(different) > 1:  # "not Genoa but La Spezia": the old value is no second value
@@ -254,7 +293,8 @@ class Part:
             if fact:
                 self.facts[field] = fact
             if conflict:
-                self.conflicts[field] = [{"value": c["value"], "quote": c["quote"]} for c in conflict]
+                self.conflicts[field] = [{"value": c["value"], "quote": c["quote"], "attachment": c["attachment"]}
+                                         for c in conflict]
 
     def clear(self, field):
         self.fields[field] = None
@@ -300,12 +340,15 @@ def shared_part(facts, first_email):
 def build_record(case, enquiry, reply):
     """Turn the AI's reply into the record described in SPEC.md, section 3."""
     emails = read_emails(enquiry)
-    flags = [{"type": "suspicious_instruction", "quote": e["hidden"], "reason": "Text that a reader of the email cannot see"}
-             for e in emails if e["hidden"]]
+    files = [file for e in emails for file in e["attachments"]]
+    flags = [{"type": "suspicious_instruction", "quote": x["hidden"], "reason": "Text that a reader cannot see"}
+             for x in [*emails, *files] if x["hidden"]]
     evidence = Evidence(emails, [s["quote"] for s in reply["suspicious"]])
-    everything = norm(" ".join(e["text"] for e in emails))
+    everything = norm(" ".join([e["text"] for e in emails] + [
+        cell for f in files if not f["drawing"] for rows in f["sheets"].values() for row in rows.values() for cell in row]))
+    pictures = any(f["drawing"] for f in files)
     for item in reply["suspicious"]:
-        if not item["quote"].strip() or norm(item["quote"]) not in everything:
+        if not item["quote"].strip() or (norm(item["quote"]) not in everything and not pictures):
             evidence.problems.append(f"suspicious text: quote is not in the enquiry: {item['quote']!r}")
         flags.append({"type": "suspicious_instruction", "quote": item["quote"], "reason": item["reason"]})
     first_email = min(evidence.texts, default=1)
@@ -313,7 +356,8 @@ def build_record(case, enquiry, reply):
     count = max(len(reply["cargoes"]), 1)
     cargo_facts, shared_facts = [{} for _ in range(count)], {}
     for facts, cargo in zip(cargo_facts, reply["cargoes"]):
-        name = {"value": cargo["name"], "quote": cargo["name_quote"], "email": 0, "approximate": False}
+        name = {"value": cargo["name"], "quote": cargo["name_quote"], "email": 0, "approximate": False,
+                "attachment": cargo["name_attachment"]}
         pieces = [p for p in cargo["pieces"] if norm(p["value"]) != "not stated"]
         for field, fact in [("cargo_name", name)] + [("pieces", p) for p in pieces]:
             checked = evidence.check(field, fact)
@@ -347,6 +391,7 @@ def build_record(case, enquiry, reply):
         fields = {"cargo_lines": [{**line.fields, **line.calculated} for line in lines], **totals, **shared.fields}
         calculated = [k for k in lines[0].calculated if any(line.calculated[k] is not None for line in lines)]
 
+    unreadable = [u for u in reply["unreadable"] if norm(u["attachment"]) in evidence.files]
     changes, quotes, points, missing = [], {}, [], []
     for i, part in enumerate([*lines, shared]):
         several = count > 1 and part is not shared
@@ -354,10 +399,19 @@ def build_record(case, enquiry, reply):
         changes += [{**c, **extra} for c in part.changes]
         for field, fact in part.facts.items():
             quotes[f"cargo_lines[{i}].{field}" if several else field] = fact["quote"]
+            if fact["drawing"]:
+                flags.append({"type": "check_required", "field": field, "quote": fact["quote"], **extra,
+                              "reason": "Value read from a drawing"})
             if fact["approximate"]:
                 flags.append({"type": "uncertain", "field": field, "quote": fact["quote"], **extra,
                               "reason": f"The wording is approximate; {fact['value']} is an assumption to confirm"})
         flags += [{"type": "conflict", "field": f, "values": v, **extra} for f, v in part.conflicts.items() if v]
+        for item in unreadable:
+            if item["field"] in part.fields and part.fields[item["field"]] is None \
+                    and (not several or item["cargo"] in (0, i + 1)):
+                flags.append({"type": "check_required", "field": item["field"], **extra,
+                              "quote": f"{item['attachment']}: {item['quote']}",
+                              "reason": "Unreadable on the drawing, treated as missing"})
         gaps = [f for f in part.missing() if not (f == "collect_from" and part.delivered)]
         missing += [f for f in gaps if f not in missing]
         if set(LAYCAN) <= set(gaps):
@@ -399,7 +453,8 @@ def missing_details_request(contact, points, count=1):
         lines.append(f"- {WORDING[field]}{only}")
     for field, cargo, values in points:
         if values is not None:
-            quotes = " and ".join(f'"{q}"' for q in dict.fromkeys(v["quote"] for v in values))
+            quotes = " and ".join(dict.fromkeys(
+                f'{v["value"]} ({v["quote"]})' if v.get("attachment") else f'"{v["quote"]}"' for v in values))
             lines.append(f"- {WORDING[field]}{f' ({cargo})' if cargo else ''}: your enquiry says both {quotes}")
     return (f"Dear {contact or 'Sir or Madam'},\n\nThank you for your enquiry. To prepare our quotation, "
             "could you please confirm:\n\n" + "\n".join(lines) + "\n\nKind regards,\nNord Cargo")

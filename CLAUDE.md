@@ -32,8 +32,10 @@ every value, for a chartering manager to review.
 - Small steps; one commit per step with a clear message.
 - Draft at most 5 enquiries per step, then stop so Yadu can check every answer sheet.
 - Ask before adding any dependency.
-- The prototype can use two models: Claude through the API (`claude-opus-5-6`, main model for now) and an open
-  model that runs locally with Ollama (`qwen3.5:4b`, Apache 2.0). Both get the same instructions and tests.
+- Claude through the API (`claude-opus-5-6`) is the main model. The local open model (`qwen3.5:4b` with Ollama)
+  was tested on 21 development emails (run-5) and is not developed further: 81% of stated fields correct and 2 of
+  3 conflicts missed, against 99.8% and none for Claude (run-6). A larger open model may be tested later, for
+  privacy or scale, with the same emails.
 - With the API, enquiries leave the computer, so it is for synthetic data only. The API key lives in `.env`
   (never committed). Show the cost estimate and ask before a paid run.
 

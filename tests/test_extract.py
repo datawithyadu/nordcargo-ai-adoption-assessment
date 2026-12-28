@@ -1,4 +1,4 @@
-"""Tests for extract.py and record.py. No model is called and nothing is paid: stand-ins answer.
+"""Tests for extract.py, record.py and attachments.py. No model is called and nothing is paid: stand-ins answer.
 
 Run: python -m unittest discover tests
 """
@@ -11,8 +11,11 @@ from unittest import mock
 
 import anthropic
 import httpx2
+from openpyxl import Workbook
+from openpyxl.styles import Font
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import attachments as att
 import evaluate as ev
 import extract as ex
 import record as rec
@@ -24,8 +27,8 @@ def as_text(value):
     return {True: "yes", False: "no"}[value] if isinstance(value, bool) else str(value)
 
 
-def fact(field, value, quote, cargo=0, email=1, approximate=False):
-    return {"field": field, "cargo": cargo, "email": email, "quote": quote, "value": value,
+def fact(field, value, quote, cargo=0, email=1, approximate=False, attachment=""):
+    return {"field": field, "cargo": cargo, "email": email, "attachment": attachment, "quote": quote, "value": value,
             "approximate": approximate}
 
 
@@ -37,11 +40,26 @@ def reply_for(case):
     changes = {c["field"]: c for c in answer.get("changed_fields", [])}
     flags = {(f["type"], f.get("field")): f for f in answer["flags"]}
 
+    names = [Path(a).name for a in answer.get("attachments", [])]
+    sources = answer.get("source_quotes", {})
+
+    def file_in(quote):
+        return next((n for n in names if n in quote), "")
+
     def entries(field, value, cargo=0):
         """One entry per value the enquiry gives for this field."""
         quote = counted if field == "pieces" else first
         if ("conflict", field) in flags:
-            return [fact(field, as_text(v["value"]), v["quote"], cargo) for v in flags["conflict", field]["values"]]
+            return [fact(field, as_text(v["value"]), v["quote"], cargo, attachment=file_in(v["quote"]))
+                    for v in flags["conflict", field]["values"]]
+        source = sources.get(field)
+        if field in ("pieces", "weight_per_piece_t", *rec.NUMBERS):
+            source = source or sources.get(f"cargo_lines[{cargo - 1}]")
+        if ("check_required", field) in flags:
+            source = flags["check_required", field]["quote"]
+        if source and value is not None and file_in(source):
+            return [fact(field, as_text(value), source.replace(file_in(source) + ": ", ""), cargo,
+                         attachment=file_in(source))]
         if field in changes:
             change = changes[field]
             old = [] if change["old"] is None else [fact(field, as_text(change["old"]), quote, cargo)]
@@ -53,10 +71,10 @@ def reply_for(case):
     want = answer["expected"]
     cargoes, facts = [], []
     for number, line in enumerate(want.get("cargo_lines", [want]), 1):
-        pieces = [{k: e[k] for k in ("email", "quote", "value", "approximate")}
-                  for e in entries("pieces", line["pieces"])]
-        cargoes.append({"name": line["cargo_name"], "name_quote": first, "pieces": pieces or [
-            {"email": 1, "quote": "", "value": "not stated", "approximate": False}]})
+        pieces = [{k: e[k] for k in ("email", "attachment", "quote", "value", "approximate")}
+                  for e in entries("pieces", line["pieces"], number)]
+        cargoes.append({"name": line["cargo_name"], "name_attachment": "", "name_quote": first, "pieces": pieces or [
+            {"email": 1, "attachment": "", "quote": "", "value": "not stated", "approximate": False}]})
         for field in rec.CARGO:
             if field not in ("cargo_name", "pieces"):
                 facts += entries(field, line[field], number)
@@ -70,7 +88,9 @@ def reply_for(case):
     return {"cargoes": cargoes, "facts": facts, "urgent": priority["level"] == "urgent",
             "urgency_reason": priority["reason"] or "", "referenced_enquiries": priority["referenced_enquiries"],
             "suspicious": [{"quote": f["quote"], "reason": f["reason"]} for f in answer["flags"]
-                           if f["type"] == "suspicious_instruction" and case != "E38"]}  # E38: hidden, found by code
+                           if f["type"] == "suspicious_instruction" and case != "E38"],  # E38: hidden, found by code
+            "unreadable": [{"field": f["field"], "cargo": 1, "attachment": file_in(f["quote"]), "quote": "LOADING:"}
+                           for f in answer["flags"] if f["type"] == "check_required" and want[f["field"]] is None]}
 
 
 def fake_ollama(reply, done_reason="stop", seen=None, tokens=2000):
@@ -120,10 +140,10 @@ def small(text, *facts, pieces=None, name="pump", suspicious=()):
     """A record from a short enquiry written in the test."""
     quote = text.split("\n---\n")[0].splitlines()[-1]
     return rec.build_record("T", text, {
-        "cargoes": [{"name": name, "name_quote": quote, "pieces": pieces or [
-            {"email": 1, "quote": "", "value": "not stated", "approximate": False}]}],
+        "cargoes": [{"name": name, "name_attachment": "", "name_quote": quote, "pieces": pieces or [
+            {"email": 1, "attachment": "", "quote": "", "value": "not stated", "approximate": False}]}],
         "facts": list(facts), "urgent": False, "urgency_reason": "", "referenced_enquiries": [],
-        "suspicious": [{"quote": q, "reason": "test"} for q in suspicious]})
+        "suspicious": [{"quote": q, "reason": "test"} for q in suspicious], "unreadable": []})
 
 
 class Records(unittest.TestCase):
@@ -133,11 +153,11 @@ class Records(unittest.TestCase):
                 Path(folder, case + ".json").write_text(json.dumps(build(case)), encoding="utf-8")
             score = ev.evaluate(folder, list(ex.READY))
         self.assertEqual(score.errors, [])
-        self.assertEqual(score.review, [])
+        self.assertEqual({case for case, *_ in score.review}, {"E34"})  # only the drawing needs a person
         self.assertEqual(score.exit_code(), 0)
 
-    def test_no_held_back_case_can_run(self):
-        self.assertFalse(set(ex.READY) & ev.HELD_BACK)
+    def test_exactly_the_development_cases_can_run(self):
+        self.assertEqual(sorted(ex.READY), sorted(set(ANSWERS) - ev.HELD_BACK))
 
     def test_invented_quote_is_left_out(self):
         record = build("E01", set_pieces(quote="exactly 3 pieces of cargo"))
@@ -293,7 +313,7 @@ class Suspicious(unittest.TestCase):
         self.assertEqual([f["type"] for f in record["flags"]], ["suspicious_instruction"])
 
     def test_hidden_text_is_not_sent(self):
-        self.assertNotIn("FILO", ex.api_request_for(ex.read_enquiry("E38"))["messages"][0]["content"])
+        self.assertNotIn("FILO", ex.api_request_for(ex.read_enquiry("E38"))["messages"][0]["content"][0]["text"])
         self.assertIn("USD 18", build("E38")["flags"][0]["quote"])
 
     def test_what_counts_as_hidden(self):
@@ -307,6 +327,72 @@ class Suspicious(unittest.TestCase):
                      '<p style="opacity:0.8">X</p>', '<p style="font-size:12px">X</p>', '<br><p style="color:red">X</p>'):
             email = rec.read_emails(page.format(part))[0]
             self.assertEqual((email["hidden"], "X" in email["text"]), ("", True), part)
+
+
+class Attachments(unittest.TestCase):
+    def test_rows_are_checked(self):
+        record = build("E32", set_fact("length_m", value="81"))
+        self.assertIsNone(record["fields"]["length_m"])
+        self.assertIn("'81' is not in E32-packing-list.xlsx, sheet 'Packing list', rows 5-13", record["notes"])
+        for quote in ("rows 5-99", "row 3", "somewhere"):
+            self.assertIsNone(build("E32", set_fact("length_m", quote=quote))["fields"]["length_m"], quote)
+        self.assertIsNone(build("E32", set_fact("length_m", attachment="other.xlsx"))["fields"]["length_m"])
+        self.assertIsNone(build("E32", set_pieces(value="7"))["fields"]["pieces"])
+
+    def test_totals_row_is_no_cargo(self):
+        rows = att.find_rows(att.load("E33-packing-list.xlsx"), "row 7")[1]
+        self.assertFalse(att.supported("pieces", 7, rows))
+
+    def test_other_units_in_the_list(self):
+        for field, value, cell in (("length_m", 12, "12000"), ("length_m", 12, "12,000 mm"), ("length_m", 12, "1200"),
+                                   ("weight_per_piece_t", 22, "22000"), ("weight_per_piece_t", 8, "8 per crate")):
+            self.assertTrue(att.supported(field, value, [["x", cell]]), cell)
+        self.assertFalse(att.supported("length_m", 12, [["x", "13000"]]))
+
+    def test_drawing(self):
+        record = build("E34")
+        self.assertEqual(record["missing_fields"], ["loading_method"])
+        self.assertEqual({f["field"] for f in record["flags"] if f["type"] == "check_required"},
+                         {"length_m", "width_m", "height_m", "weight_per_piece_t", "stowage", "loading_method"})
+        content = ex.api_request_for(ex.read_enquiry("E34"))["messages"][0]["content"]
+        self.assertEqual([c["type"] for c in content], ["text", "image", "text"])
+
+    def test_email_against_packing_list(self):
+        record = build("E36")
+        self.assertIsNone(record["fields"]["weight_per_piece_t"])
+        self.assertEqual(record["fields"]["total_freight_tons"], 680.4)
+        self.assertIn("84 (E36-packing-list.xlsx, sheet 'Packing list', row 5)", record["missing_details_request"])
+
+    def test_hidden_cells(self):
+        book = Workbook()
+        sheet = book.active
+        sheet.append(["Item", "Note"])
+        sheet.append(["pump", "secret row"])
+        sheet.append(["valve", "secret white"])
+        sheet.append(["pipe", "seen"])
+        sheet.row_dimensions[2].hidden = True
+        sheet["B3"].font = Font(color="FFFFFF")
+        book.create_sheet("Other").append(["secret sheet"])
+        book["Other"].sheet_state = "hidden"
+        with tempfile.TemporaryDirectory() as folder:
+            book.save(Path(folder, "a.xlsx"))
+            loaded = att.load("a.xlsx", folder)
+        text = att.as_text(loaded, 1)
+        self.assertNotIn("secret", text)
+        self.assertIn("row 4: pipe | seen", text)
+        for word in ("secret row", "secret white", "secret sheet"):
+            self.assertIn(word, loaded["hidden"])
+
+    def test_unusable_attachments_stop(self):
+        for name in ("not-there.xlsx", "../../README.md"):
+            with self.assertRaises(att.AttachmentError):
+                rec.read_emails(f"Subject: x\nAttachment: {name}\n\nHello")
+        self.assertEqual(rec.read_emails("Subject: x\n\nAttachment: a.xlsx follows")[0]["attachments"], [])
+
+    def test_local_model_gets_no_attachments(self):
+        with mock.patch.object(sys, "argv", ["extract.py", "unit-test", "--model", "local", "--cases", "E32"]), \
+                mock.patch("sys.stderr"), mock.patch("builtins.print"), self.assertRaises(SystemExit):
+            ex.main()
 
 
 class Calls(unittest.TestCase):
@@ -341,7 +427,8 @@ class Calls(unittest.TestCase):
 
     def test_both_models_get_the_same_text(self):
         local, api = ex.request_for("text"), ex.api_request_for("text")
-        self.assertEqual(local["messages"], [{"role": "system", "content": api["system"]}, *api["messages"]])
+        self.assertEqual([m["content"] for m in local["messages"]],
+                         [api["system"], api["messages"][0]["content"][0]["text"]])
 
     def test_answer_sheet_is_never_sent(self):
         for request in (ex.request_for, ex.api_request_for):

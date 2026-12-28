@@ -67,9 +67,9 @@ stackable, dangerous goods and loading fields. Route, dates, terms and contact a
 
 ### Calculations
 
-Ordinary code calculates; the AI only extracts. Two models can be used, with the
-same instructions: Claude through the API (`claude-opus-5-6`, main model for now) and an open model that runs
-locally with Ollama (`qwen3.5:4b`). With the API, enquiries leave the computer, so only synthetic data is sent.
+Ordinary code calculates; the AI only extracts. The main model is Claude through
+the API (`claude-opus-5-6`). A small open model that runs locally with Ollama (`qwen3.5:4b`) was compared on
+emails without attachments and is not developed further. With the API, enquiries leave the computer, so only synthetic data is sent.
 
 - volume per piece = length × width × height
 - freight tons per piece = the greater of weight (t) and volume (m³)
@@ -96,7 +96,7 @@ locally with Ollama (`qwen3.5:4b`). With the API, enquiries leave the computer, 
 | **Thread** | The latest value wins and the change is recorded. An added lot is added to the total, it does not replace it. Emails from Nord Cargo are not a source of values, and the first sender stays the contact |
 | **Units** | Convert to metres and metric tonnes. Watch US short tons, feet and inches, and "85.000 kg" (= 85 t) |
 | **Dates** | Use the other dates in the enquiry to settle day/month order. "1H March" = 1–15 March |
-| **Packing list** | Totals rows are not cargo lines. Identical rows form one line. Gross weight counts, not net |
+| **Packing list** | Totals rows are not cargo lines. Identical rows form one line. Gross weight counts, not net. A number must be in the named row. Hidden cells are treated like hidden email text |
 
 ## 6. Safety
 
