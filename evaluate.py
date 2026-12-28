@@ -286,7 +286,10 @@ class Score:
         for key in (wanted_flags - found_flags).elements():
             self.other["flags missed"] += 1
             self.errors.append((case, "flag", f"missed: {key}"))
+        accepted = {flag_key(f) for f in answer.get("accepted_flags", [])}  # fine with or without them
         for key in (found_flags - wanted_flags).elements():
+            if key in accepted:
+                continue
             self.other["unnecessary flags"] += 1
             self.errors.append((case, "flag", f"unnecessary: {key}"))
         if answer.get("changed_fields"):

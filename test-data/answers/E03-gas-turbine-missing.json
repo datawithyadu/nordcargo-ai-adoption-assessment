@@ -25,7 +25,7 @@
     "stackable": false,
     "dangerous_goods": false,
     "loading_method": "Ship's gear",
-    "incoterm": "FOB",
+    "incoterm": "CIF",
     "contact_name": "Matthias Kroll",
     "contact_company": "Kroll & Westhoff Energieanlagen GmbH",
     "contact_phone": "+49 201 000 0000"
@@ -38,5 +38,5 @@
     "referenced_enquiries": []
   },
   "flags": [],
-  "notes": "Freight terms are not given and must not be inferred from FOB or from the use of ship's gear. collect_from is null but not missing, because the shipper delivers to port."
+  "notes": "Freight terms are not given and must not be inferred from CIF or from the use of ship's gear. collect_from is null but not missing, because the shipper delivers to port. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

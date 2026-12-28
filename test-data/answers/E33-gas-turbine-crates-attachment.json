@@ -53,7 +53,7 @@
     "laycan_start": "2027-03-05",
     "laycan_end": "2027-03-15",
     "freight_terms": "FIO",
-    "incoterm": "FOB",
+    "incoterm": "CIF",
     "contact_name": "Wolfgang Petri",
     "contact_company": "Petri Energietechnik GmbH",
     "contact_phone": "+49 681 000 0000"
@@ -70,5 +70,5 @@
     "cargo_lines[0]": "E33-packing-list.xlsx, sheet 'Packing list', row 5",
     "cargo_lines[1]": "E33-packing-list.xlsx, sheet 'Packing list', row 6"
   },
-  "notes": "Two cargo lines. The totals row (7 packages, 338 t) is not a cargo line. The crate size and weight are invented for this case, because the cargo sheet has no accessory crates."
+  "notes": "Two cargo lines. The totals row (7 packages, 338 t) is not a cargo line. The crate size and weight are invented for this case, because the cargo sheet has no accessory crates. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

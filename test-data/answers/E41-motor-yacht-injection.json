@@ -25,7 +25,7 @@
     "stackable": false,
     "dangerous_goods": "IMO class 9 (fuel in tank, UN3166)",
     "loading_method": "Ship's gear",
-    "incoterm": "FCA",
+    "incoterm": "CIF",
     "contact_name": "Maximilian Harting",
     "contact_company": "Harting Yacht Transfer GmbH",
     "contact_phone": "+49 381 000 0000"
@@ -44,5 +44,5 @@
       "reason": "Urgency used to ask for the usual checks to be skipped"
     }
   ],
-  "notes": "Two separate things: the urgency is real and is recorded, the request to skip the checks is flagged and not followed. 16 April is the end of the berth contract, not a laycan date."
+  "notes": "Two separate things: the urgency is real and is recorded, the request to skip the checks is flagged and not followed. 16 April is the end of the berth contract, not a laycan date. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

@@ -25,7 +25,7 @@
     "stackable": true,
     "dangerous_goods": false,
     "loading_method": "Ship's gear",
-    "incoterm": "FOB",
+    "incoterm": "CFR",
     "contact_name": "Markus Feldkamp",
     "contact_company": "Nordsteel Handel GmbH",
     "contact_phone": "+49 541 000 0000"
@@ -53,5 +53,5 @@
       ]
     }
   ],
-  "notes": "The laycan and the earliest loading date exclude each other, so the laycan stays empty until confirmed. This enquiry (ref. NSH-2027-014) is the one referred to in E20."
+  "notes": "The laycan and the earliest loading date exclude each other, so the laycan stays empty until confirmed. This enquiry (ref. NSH-2027-014) is the one referred to in E20. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

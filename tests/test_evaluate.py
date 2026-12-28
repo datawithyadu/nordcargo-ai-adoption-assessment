@@ -18,7 +18,7 @@ ANSWERS = ev.load_answers()
 def perfect(case):
     """Turn an answer sheet into the result a perfect tool would give."""
     answer = ANSWERS[case]
-    record = {k: copy.deepcopy(v) for k, v in answer.items() if not k.startswith("_") and k != "expected"}
+    record = {k: copy.deepcopy(v) for k, v in answer.items() if not k.startswith("_") and k not in ("expected", "accepted_flags")}
     fields = record["fields"] = copy.deepcopy(answer["expected"])
     # answer sheets quote only some fields; the first line of the email stands in for the others
     line = next(x for x in answer["_email"].read_text(encoding="utf-8").splitlines() if x.strip())
@@ -58,6 +58,15 @@ class PerfectCopy(unittest.TestCase):
 
     def test_held_back_cases(self):
         self.check(True, 8)
+
+    def test_accepted_flags_are_not_unnecessary(self):
+        fields = {"E14": "loading_method", "E39": "loading_method", "E28": "priority"}
+        for case, field in fields.items():
+            for flagged, unnecessary in ((field, 0), ("incoterm", 1)):
+                record = perfect(case)
+                record["flags"].append({"type": "uncertain", "field": flagged, "quote": "x", "reason": "x"})
+                result = score({case: record})
+                self.assertEqual(result.other["unnecessary flags"], unnecessary, (case, flagged))
 
 
 class Mistakes(unittest.TestCase):

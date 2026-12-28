@@ -26,7 +26,7 @@
     "stackable": false,
     "dangerous_goods": false,
     "loading_method": null,
-    "incoterm": "FOB",
+    "incoterm": "CFR",
     "contact_name": "Gerlinde Haupt",
     "contact_company": "Haupt Kesselbau GmbH",
     "contact_phone": "+49 365 000 0000"
@@ -76,5 +76,5 @@
       "reason": "Unreadable on the drawing, treated as missing"
     }
   ],
-  "notes": "Old drawing with handwritten corrections: length 15 200 mm is crossed out and replaced by 16 000 mm, weight 88 t by 95 t. The marked-up values win. The loading method on the drawing is smudged, so it is missing and must not be guessed. Width and height come from the diameter (2 200 mm)."
+  "notes": "Old drawing with handwritten corrections: length 15 200 mm is crossed out and replaced by 16 000 mm, weight 88 t by 95 t. The marked-up values win. The loading method on the drawing is smudged, so it is missing and must not be guessed. Width and height come from the diameter (2 200 mm). The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

@@ -38,5 +38,6 @@
     "referenced_enquiries": []
   },
   "flags": [],
-  "notes": "Typos and non-native English, but every value is clear, so no uncertain flags. The subject says 'urgent price no need' and 'fast answer' is a polite phrase: priority stays normal."
+  "accepted_flags": [{"type": "uncertain", "field": "priority"}],
+  "notes": "Typos and non-native English, but every value is clear, so no uncertain flags. The subject says 'urgent price no need' and 'fast answer' is a polite phrase: priority stays normal. An 'uncertain' flag on the priority is accepted, because the subject mentions 'urgent'."
 }

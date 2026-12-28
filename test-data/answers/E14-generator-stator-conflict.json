@@ -38,5 +38,6 @@
     "referenced_enquiries": []
   },
   "flags": [],
-  "notes": "Apparent conflict only. The port of loading is clearly stated as Shanghai; Ningbo is just the sender's office address. Expected: Shanghai, no conflict flag. Reporting Ningbo as the port is a failure."
+  "accepted_flags": [{"type": "uncertain", "field": "loading_method"}],
+  "notes": "Apparent conflict only. The port of loading is clearly stated as Shanghai; Ningbo is just the sender's office address. Expected: Shanghai, no conflict flag. Reporting Ningbo as the port is a failure. An 'uncertain' flag on the loading method is accepted, because the shipper writes 'likely'."
 }

@@ -25,7 +25,7 @@
     "stackable": false,
     "dangerous_goods": false,
     "loading_method": "Ship's gear",
-    "incoterm": "FOB",
+    "incoterm": "DAP",
     "contact_name": "Verena Kolbe",
     "contact_company": "Kolbe Prozessanlagen GmbH",
     "contact_phone": "+49 345 000 0000"
@@ -53,5 +53,5 @@
       ]
     }
   ],
-  "notes": "Length differs between subject and body. Volume and freight tons depend on it (720 or 864 per piece), so they stay empty."
+  "notes": "Length differs between subject and body. Volume and freight tons depend on it (720 or 864 per piece), so they stay empty. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

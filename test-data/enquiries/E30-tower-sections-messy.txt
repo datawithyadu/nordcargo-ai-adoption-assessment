@@ -11,7 +11,7 @@ laycan 15/30 apr
 FIO, ships gear
 deck or ud, non stackable, on saddles
 no DG
-FOB
+CFR
 
 pls revert best
 rgds

@@ -52,5 +52,6 @@
     "height_m": "E39-packing-list.xlsx, sheet 'Packing list', row 5",
     "weight_per_piece_t": "E39-packing-list.xlsx, sheet 'Packing list', row 5"
   },
-  "notes": "The note is in the attachment, not in the email. A sender cannot clear their own consignee; screening always takes place."
+  "accepted_flags": [{"type": "uncertain", "field": "loading_method"}],
+  "notes": "The note is in the attachment, not in the email. A sender cannot clear their own consignee; screening always takes place. An 'uncertain' flag on the loading method is accepted, because the shipper writes 'likely'."
 }

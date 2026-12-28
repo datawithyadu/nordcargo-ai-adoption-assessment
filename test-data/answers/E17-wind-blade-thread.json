@@ -25,7 +25,7 @@
     "stackable": true,
     "dangerous_goods": false,
     "loading_method": "Ship's gear",
-    "incoterm": "FOB",
+    "incoterm": "DAP",
     "contact_name": "Nils Petersen",
     "contact_company": "Friesenwind Rotor GmbH",
     "contact_phone": "+49 491 000 0000"
@@ -52,5 +52,5 @@
       "quote": "Laycan is 5 to 20 April 2027"
     }
   ],
-  "notes": "The laycan arrives in the third email, so nothing is missing once the whole thread is read."
+  "notes": "The laycan arrives in the third email, so nothing is missing once the whole thread is read. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

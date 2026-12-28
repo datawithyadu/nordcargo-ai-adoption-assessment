@@ -26,7 +26,7 @@
     "stackable": true,
     "dangerous_goods": false,
     "loading_method": "Ship's gear",
-    "incoterm": "FOB",
+    "incoterm": "CIF",
     "contact_name": "Ralf Quandt",
     "contact_company": "Quandt Rohrhandel GmbH",
     "contact_phone": "+49 208 000 0000"
@@ -46,5 +46,5 @@
     "height_m": "E35-packing-list.xlsx, sheet 'Packing list', row 5",
     "weight_per_piece_t": "E35-packing-list.xlsx, sheet 'Packing list', row 5"
   },
-  "notes": "The packing list shows net 24.2 t and gross 25 t per bundle. Gross weight counts. Freight tons follow volume (34.56 m³)."
+  "notes": "The packing list shows net 24.2 t and gross 25 t per bundle. Gross weight counts. Freight tons follow volume (34.56 m³). The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

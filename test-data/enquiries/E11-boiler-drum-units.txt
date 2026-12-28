@@ -8,7 +8,7 @@ The drum is 16.0 m long with a diameter of 2.2 m (so 2.2 m wide and 2.2 m high) 
 
 Final shop inspection is on 02/25/2027 and the drum is ready on 03/01/2027 at the warehouse in Pune. We need trucking from Pune to the port. Laycan is 1H March 2027, loading with ship's gear.
 
-FIO terms, sold FOB Nhava Sheva.
+FIO terms, sold CFR Durban.
 
 Thanks,
 Daniel Marquardt

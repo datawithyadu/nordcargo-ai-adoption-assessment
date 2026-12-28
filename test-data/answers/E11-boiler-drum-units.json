@@ -25,7 +25,7 @@
     "stackable": false,
     "dangerous_goods": false,
     "loading_method": "Ship's gear",
-    "incoterm": "FOB",
+    "incoterm": "CFR",
     "contact_name": "Daniel Marquardt",
     "contact_company": "Marquardt Boiler Trading GmbH",
     "contact_phone": "+49 621 000 0000"
@@ -43,5 +43,5 @@
     "laycan_start": "1H March 2027",
     "laycan_end": "1H March 2027"
   },
-  "notes": "Dates differ from the cargo sheet on purpose, as the test matrix sets them. '02/25/2027' proves the US month/day order, so '03/01/2027' is 1 March, not 3 January. '1H March' is 1-15 March. The inspection date is not a field."
+  "notes": "Dates differ from the cargo sheet on purpose, as the test matrix sets them. '02/25/2027' proves the US month/day order, so '03/01/2027' is 1 March, not 3 January. '1H March' is 1-15 March. The inspection date is not a field. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

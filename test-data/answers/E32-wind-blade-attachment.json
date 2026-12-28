@@ -26,7 +26,7 @@
     "stackable": true,
     "dangerous_goods": false,
     "loading_method": "Ship's gear",
-    "incoterm": "FOB",
+    "incoterm": "DAP",
     "contact_name": "Merle Christiansen",
     "contact_company": "Christiansen Windkraft GmbH",
     "contact_phone": "+49 484 000 0000"
@@ -46,5 +46,5 @@
     "height_m": "E32-packing-list.xlsx, sheet 'Packing list', rows 5-13",
     "weight_per_piece_t": "E32-packing-list.xlsx, sheet 'Packing list', rows 5-13"
   },
-  "notes": "The nine blades are listed as nine identical rows; they form one cargo line of 9 pieces."
+  "notes": "The nine blades are listed as nine identical rows; they form one cargo line of 9 pieces. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

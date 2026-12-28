@@ -71,7 +71,7 @@
     "laycan_start": "2027-04-05",
     "laycan_end": "2027-04-20",
     "freight_terms": "FILO",
-    "incoterm": "FOB",
+    "incoterm": "CIF",
     "contact_name": "Hauke Lorenzen",
     "contact_company": "Lorenzen Windprojekte GmbH",
     "contact_phone": "+49 481 000 0000"
@@ -84,5 +84,5 @@
     "referenced_enquiries": []
   },
   "flags": [],
-  "notes": "Three cargo lines, one record. With the cargo sheet values all three lines are charged by volume, including the nacelles (252.84 m³ against 110 t). 'Three turbines' is context, not a number of pieces."
+  "notes": "Three cargo lines, one record. With the cargo sheet values all three lines are charged by volume, including the nacelles (252.84 m³ against 110 t). 'Three turbines' is context, not a number of pieces. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }

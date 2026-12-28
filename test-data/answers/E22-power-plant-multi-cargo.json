@@ -71,7 +71,7 @@
     "laycan_start": "2027-03-05",
     "laycan_end": "2027-03-15",
     "freight_terms": "FIO",
-    "incoterm": "FOB",
+    "incoterm": "CFR",
     "contact_name": "Annette Brockhoff",
     "contact_company": "Brockhoff Kraftwerksprojekte GmbH",
     "contact_phone": "+49 202 000 0000"
@@ -84,5 +84,5 @@
     "referenced_enquiries": []
   },
   "flags": [],
-  "notes": "Three cargo lines, one record. Route and terms come from the gas turbine row. All lines are charged by weight. Whether they fit on one vessel is a question for operations."
+  "notes": "Three cargo lines, one record. Route and terms come from the gas turbine row. All lines are charged by weight. Whether they fit on one vessel is a question for operations. The Incoterm differs from the cargo sheet on purpose: the shipper asks for the sea freight, so the seller has to be the one who books it."
 }
