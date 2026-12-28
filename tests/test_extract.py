@@ -158,6 +158,11 @@ class Records(unittest.TestCase):
 
     def test_exactly_the_development_cases_can_run(self):
         self.assertEqual(sorted(ex.READY), sorted(set(ANSWERS) - ev.HELD_BACK))
+        self.assertEqual(set(ex.HELD_BACK), ev.HELD_BACK)
+        for argv in (["t", "--cases", "E06"], ["t", "--held-back", "--cases", "E01"]):
+            with mock.patch.object(sys, "argv", ["extract.py", *argv]), mock.patch("sys.stderr"), \
+                    self.assertRaises(SystemExit):
+                ex.main()
 
     def test_invented_quote_is_left_out(self):
         record = build("E01", set_pieces(quote="exactly 3 pieces of cargo"))

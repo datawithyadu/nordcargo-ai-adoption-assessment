@@ -3,6 +3,7 @@
     python extract.py run-7                      show the cost estimate only, nothing is sent
     python extract.py run-7 --run                make the paid calls to Claude
     python extract.py run-7 --cases E01 E02      only these cases
+    python extract.py final-1 --held-back        the 8 held-back cases, once at the end
     python extract.py run-8 --model local        the open model on this computer (Ollama), kept as a comparison
 
 Both models get the same instructions. The AI lists the cargoes and the facts it finds, each with a quote. Everything else is
@@ -29,7 +30,8 @@ from attachments import AttachmentError
 from record import CARGO, CHOICES, NO_PRE_CARRIAGE, SHARED, build_record, drawings, enquiry_text, read_emails
 
 ROOT = Path(__file__).resolve().parent
-READY = (  # the development cases; the held-back cases follow once, at the end
+HELD_BACK = ("E06", "E10", "E16", "E18", "E24", "E30", "E35", "E40")  # run once, at the end
+READY = (  # the development cases
     "E01", "E02", "E03", "E04", "E05",  # single emails
     "E07", "E08", "E09", "E11",  # units and dates
     "E12", "E13", "E14", "E15",  # conflicts
@@ -357,7 +359,8 @@ def api_problem(error):
 def main():
     parser = argparse.ArgumentParser(description="Extract quotation fields from shipper enquiries.")
     parser.add_argument("name", help="name of the run, for example run-1")
-    parser.add_argument("--cases", nargs="+", metavar="Exx", default=list(READY))
+    parser.add_argument("--cases", nargs="+", metavar="Exx", help="only these cases")
+    parser.add_argument("--held-back", action="store_true", help="the 8 held-back cases instead (once, at the end)")
     parser.add_argument("--model", choices=("api", "local"), default="api")
     parser.add_argument("--run", action="store_true", help="make the paid calls")
     parser.add_argument("--max-usd", type=float, default=1.0, help="stop before passing this amount (default 1.00)")
@@ -366,10 +369,11 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     if not args.name.replace("-", "").replace("_", "").isalnum() or args.name == "raw":
         parser.error("use only letters, digits, - and _ in the run name")
-    cases = list(dict.fromkeys(args.cases))
-    blocked = [c for c in cases if c not in READY]
+    allowed = HELD_BACK if args.held_back else READY
+    cases = list(dict.fromkeys(args.cases or allowed))
+    blocked = [c for c in cases if c not in allowed]
     if blocked:
-        parser.error(f"not a development case: {', '.join(blocked)}")
+        parser.error(f"not a {'held-back' if args.held_back else 'development'} case: {', '.join(blocked)}")
     paid, model = args.model == "api", API_MODEL if args.model == "api" else MODEL
     folder = ROOT / "results" / args.name
     if models_used(folder) - {model}:
