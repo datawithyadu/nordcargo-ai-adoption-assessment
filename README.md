@@ -113,6 +113,20 @@ nordcargo-ai-adoption-assessment/
 - All volumes, hours and values are assumptions until checked. A chartering manager has been contacted for validation (pending).
 - The business case uses freight revenue, not margin; margin data would make it more precise.
 
+## Prototype: from enquiry to draft record
+
+A candidate for the pilot, built early to see whether the idea works. It still has to be confirmed by the use-case scoring in Phase 2. An AI step reads a shipper's enquiry (email, thread, packing list or drawing) and fills the quotation fields with a source quote for each value. Ordinary code checks the quotes, calculates the freight tons, flags gaps and contradictions, and drafts the question to the shipper. A chartering manager reviews every record.
+
+**Result:** on 45 made-up enquiries, 8 of them kept back for one final test, it met all its targets. That does not show it is ready for real use. Method, mistakes, costs and limits: [`EVALUATION.md`](EVALUATION.md). Rules: [`SPEC.md`](SPEC.md).
+
+**See the demo** (Windows; saved results, no API key needed):
+
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\streamlit run app.py
+```
+
 ## What comes next
 
 The top-ranked use case from Phase 2 becomes a pilot prototype, measured against the KPIs from this assessment. Expected candidate: automating the rule-based checks and flagging missing enquiry information, to be confirmed by the scoring.
