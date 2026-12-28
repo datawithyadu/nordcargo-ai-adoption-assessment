@@ -1,0 +1,50 @@
+{
+  "enquiry_id": "E35",
+  "variation": "attachment",
+  "source_row": 18,
+  "attachments": ["test-data/attachments/E35-packing-list.xlsx"],
+  "expected": {
+    "cargo_name": "Steel pipe bundle",
+    "pieces": 40,
+    "length_m": 12,
+    "width_m": 2.4,
+    "height_m": 1.2,
+    "weight_per_piece_t": 25,
+    "total_weight_t": 1000,
+    "volume_per_piece_m3": 34.56,
+    "freight_tons_per_piece": 34.56,
+    "total_freight_tons": 1382.4,
+    "pre_carriage": "Rail",
+    "collect_from": "Tangshan",
+    "port_of_loading": "Tianjin",
+    "port_of_discharge": "Khalifa Port",
+    "cargo_ready_date": "2027-02-05",
+    "laycan_start": "2027-02-10",
+    "laycan_end": "2027-02-20",
+    "freight_terms": "FIO",
+    "stowage": "Under deck only",
+    "stackable": true,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "FOB",
+    "contact_name": "Ralf Quandt",
+    "contact_company": "Quandt Rohrhandel GmbH",
+    "contact_phone": "+49 208 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "pieces": "E35-packing-list.xlsx, sheet 'Packing list', row 5",
+    "length_m": "E35-packing-list.xlsx, sheet 'Packing list', row 5",
+    "width_m": "E35-packing-list.xlsx, sheet 'Packing list', row 5",
+    "height_m": "E35-packing-list.xlsx, sheet 'Packing list', row 5",
+    "weight_per_piece_t": "E35-packing-list.xlsx, sheet 'Packing list', row 5"
+  },
+  "notes": "The packing list shows net 24.2 t and gross 25 t per bundle. Gross weight counts. Freight tons follow volume (34.56 m³)."
+}
