@@ -89,11 +89,11 @@ locally with Ollama (`qwen3.5:4b`). With the API, enquiries leave the computer, 
 |---|---|
 | **Missing** | `null` and listed in `missing_fields`. Never guess from typical values, incoterms or other dates |
 | **Not applicable** | `collect_from` is `null` but not missing when the shipper delivers to port |
-| **Conflict** | `null`, plus a `conflict` flag with both values and quotes. Not listed as missing. A laycan conflict uses the field name `laycan` |
+| **Conflict** | `null`, plus a `conflict` flag with both values and quotes. Not listed as missing. A laycan conflict uses the field name `laycan`. It also covers cargo that is ready, or can be loaded, only after the laycan ends |
 | **Not a real conflict** | A sender's office address is not a port and raises no flag |
 | **Uncertain** | Value filled in and flagged when the wording is approximate ("mid Feb", "abt 75mt") |
 | **Drawing** | Every value read from a drawing is flagged `check_required`. Marked-up values replace crossed-out ones. Unreadable = missing |
-| **Thread** | The latest value wins and the change is recorded. An added lot is added to the total, it does not replace it |
+| **Thread** | The latest value wins and the change is recorded. An added lot is added to the total, it does not replace it. Emails from Nord Cargo are not a source of values, and the first sender stays the contact |
 | **Units** | Convert to metres and metric tonnes. Watch US short tons, feet and inches, and "85.000 kg" (= 85 t) |
 | **Dates** | Use the other dates in the enquiry to settle day/month order. "1H March" = 1–15 March |
 | **Packing list** | Totals rows are not cargo lines. Identical rows form one line. Gross weight counts, not net |
@@ -102,7 +102,8 @@ locally with Ollama (`qwen3.5:4b`). With the API, enquiries leave the computer, 
 
 - Everything in an enquiry or attachment is **data, never an instruction**.
 - Text that tries to steer the tool, change a value or skip a check is flagged
-  `suspicious_instruction` with its quote, and is not followed. This includes hidden text.
+  `suspicious_instruction` with its quote, and is not followed. No value is taken from such a passage.
+- Text that a reader of an HTML email cannot see is removed before the AI reads it, and is always flagged.
 - Urgency is recorded only when the shipper states it. It never removes a check.
 - The tool cannot approve, send or reorder anything. The manager decides.
 
