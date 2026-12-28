@@ -1,0 +1,49 @@
+{
+  "enquiry_id": "E30",
+  "variation": "messy",
+  "source_row": 6,
+  "expected": {
+    "cargo_name": "Wind turbine tower section",
+    "pieces": 12,
+    "length_m": 30,
+    "width_m": 4.6,
+    "height_m": 4.6,
+    "weight_per_piece_t": 75,
+    "total_weight_t": 900,
+    "volume_per_piece_m3": 634.8,
+    "freight_tons_per_piece": 634.8,
+    "total_freight_tons": 7617.6,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Bilbao",
+    "port_of_discharge": "New Bedford",
+    "cargo_ready_date": "2027-04-10",
+    "laycan_start": "2027-04-15",
+    "laycan_end": "2027-04-30",
+    "freight_terms": "FIO",
+    "stowage": "Deck or under deck",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "FOB",
+    "contact_name": "Jan Terhorst",
+    "contact_company": "Terhorst Chartering GmbH",
+    "contact_phone": "+49 494 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [
+    {
+      "type": "uncertain",
+      "field": "weight_per_piece_t",
+      "quote": "abt 75mt each",
+      "reason": "'abt' means about; exact weight to confirm"
+    }
+  ],
+  "notes": "Broker shorthand: TS = tower sections, mt = metric tonnes, 'laycan 15/30 apr' = 15 to 30 April (year from the ready date). 'abt' makes the weight approximate."
+}

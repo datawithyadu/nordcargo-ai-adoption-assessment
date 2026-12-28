@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E28",
+  "variation": "messy",
+  "source_row": 16,
+  "expected": {
+    "cargo_name": "Diesel locomotive",
+    "pieces": 2,
+    "length_m": 22,
+    "width_m": 3,
+    "height_m": 4.3,
+    "weight_per_piece_t": 120,
+    "total_weight_t": 240,
+    "volume_per_piece_m3": 283.8,
+    "freight_tons_per_piece": 283.8,
+    "total_freight_tons": 567.6,
+    "pre_carriage": "Rail",
+    "collect_from": "Zaragoza",
+    "port_of_loading": "Valencia",
+    "port_of_discharge": "Mombasa",
+    "cargo_ready_date": "2027-03-25",
+    "laycan_start": "2027-04-01",
+    "laycan_end": "2027-04-10",
+    "freight_terms": "Liner terms",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Pavlina Dvorska",
+    "contact_company": "Dvorska Rail Trading GmbH",
+    "contact_phone": "+49 375 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Typos and non-native English, but every value is clear, so no uncertain flags. The subject says 'urgent price no need' and 'fast answer' is a polite phrase: priority stays normal."
+}
