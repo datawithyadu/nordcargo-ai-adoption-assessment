@@ -1,0 +1,75 @@
+{
+  "enquiry_id": "E02",
+  "fields": {
+    "cargo_name": "400 kV power transformer",
+    "pieces": null,
+    "length_m": 11.5,
+    "width_m": 3.6,
+    "height_m": 4.4,
+    "weight_per_piece_t": 210,
+    "pre_carriage": "Road",
+    "collect_from": "Changwon",
+    "port_of_loading": "Ulsan",
+    "port_of_discharge": "Jebel Ali",
+    "cargo_ready_date": "2027-02-15",
+    "laycan_start": null,
+    "laycan_end": null,
+    "freight_terms": "Liner terms",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CIF",
+    "contact_name": "Katrin Sommerfeld",
+    "contact_company": "Rheintal Trafowerk GmbH",
+    "contact_phone": "+49 211 000 0000",
+    "total_weight_t": null,
+    "volume_per_piece_m3": 182.16,
+    "freight_tons_per_piece": 210,
+    "total_freight_tons": null
+  },
+  "calculated_not_stated": [
+    "volume_per_piece_m3",
+    "freight_tons_per_piece"
+  ],
+  "missing_fields": [
+    "pieces",
+    "laycan_start",
+    "laycan_end"
+  ],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "400 kV power transformer",
+    "length_m": "11.5",
+    "width_m": "3.6",
+    "height_m": "4.4",
+    "weight_per_piece_t": "210 t",
+    "pre_carriage": "road transport from Changwon to Ulsan",
+    "collect_from": "Changwon",
+    "port_of_loading": "Ulsan",
+    "port_of_discharge": "Jebel Ali",
+    "cargo_ready_date": "15 February 2027",
+    "freight_terms": "liner terms",
+    "stowage": "Under deck only",
+    "stackable": "nothing may be stacked on it",
+    "dangerous_goods": "no dangerous goods",
+    "loading_method": "ship's gear",
+    "incoterm": "CIF Jebel Ali",
+    "contact_name": "Katrin Sommerfeld",
+    "contact_company": "Rheintal Trafowerk GmbH",
+    "contact_phone": "+49 211 000 0000"
+  },
+  "missing_details_request": "Dear Katrin Sommerfeld,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- the number of pieces\n- the laycan\n\nKind regards,\nNord Cargo",
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 951,
+    "output_tokens": 774,
+    "seconds": 16.4
+  }
+}

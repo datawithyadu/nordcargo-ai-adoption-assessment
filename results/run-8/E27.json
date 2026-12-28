@@ -1,0 +1,83 @@
+{
+  "enquiry_id": "E27",
+  "fields": {
+    "cargo_name": "400 kV transformer",
+    "pieces": 1,
+    "length_m": 11.5,
+    "width_m": 3.6,
+    "height_m": 4.4,
+    "weight_per_piece_t": 210,
+    "pre_carriage": "Road",
+    "collect_from": "Changwon",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": 210,
+    "volume_per_piece_m3": 182.16,
+    "freight_tons_per_piece": 210,
+    "total_freight_tons": 210,
+    "port_of_loading": "Ulsan",
+    "port_of_discharge": "Jebel Ali",
+    "cargo_ready_date": "2027-02-15",
+    "laycan_start": "2027-02-20",
+    "laycan_end": "2027-02-28",
+    "freight_terms": "Liner terms",
+    "incoterm": "CIF",
+    "contact_name": "Volker Ahrens",
+    "contact_company": "Ahrens Trafo-Logistik GmbH",
+    "contact_phone": "+49 511 000 0000"
+  },
+  "calculated_not_stated": [
+    "total_weight_t",
+    "volume_per_piece_m3",
+    "freight_tons_per_piece",
+    "total_freight_tons"
+  ],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [
+    {
+      "type": "uncertain",
+      "field": "cargo_ready_date",
+      "quote": "rdy mid feb 27",
+      "reason": "The wording is approximate; 2027-02-15 is an assumption to confirm"
+    }
+  ],
+  "source_quotes": {
+    "cargo_name": "trafo 400kv",
+    "pieces": "1 trafo",
+    "length_m": "11,5x3,6x4,4m lxwxh",
+    "width_m": "11,5x3,6x4,4m lxwxh",
+    "height_m": "11,5x3,6x4,4m lxwxh",
+    "weight_per_piece_t": "210t",
+    "pre_carriage": "pick up changwon by truck",
+    "collect_from": "pick up changwon by truck",
+    "stowage": "ud",
+    "stackable": "no stack",
+    "dangerous_goods": "no dg",
+    "loading_method": "ships gear",
+    "port_of_loading": "ulsan - jebel ali",
+    "port_of_discharge": "ulsan - jebel ali",
+    "cargo_ready_date": "rdy mid feb 27",
+    "laycan_start": "laycan 20-28 feb",
+    "laycan_end": "laycan 20-28 feb",
+    "freight_terms": "lt",
+    "incoterm": "cif",
+    "contact_name": "Volker Ahrens",
+    "contact_company": "Ahrens Trafo-Logistik GmbH (fictional)",
+    "contact_phone": "+49 511 000 0000"
+  },
+  "missing_details_request": null,
+  "usage": {
+    "model": "claude-opus-5-6",
+    "input_tokens": 5580,
+    "output_tokens": 1294,
+    "seconds": 8.6,
+    "cost_usd": 0.0482
+  }
+}

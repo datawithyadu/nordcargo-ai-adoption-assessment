@@ -1,0 +1,91 @@
+{
+  "enquiry_id": "E36",
+  "fields": {
+    "cargo_name": "Electrical switchgear module",
+    "pieces": 2,
+    "length_m": 18,
+    "width_m": 4.5,
+    "height_m": 4.2,
+    "weight_per_piece_t": null,
+    "pre_carriage": "Road",
+    "collect_from": "Västerås",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": null,
+    "volume_per_piece_m3": 340.2,
+    "freight_tons_per_piece": 340.2,
+    "total_freight_tons": 680.4,
+    "port_of_loading": "Gothenburg",
+    "port_of_discharge": "Sohar",
+    "cargo_ready_date": "2027-04-05",
+    "laycan_start": "2027-04-10",
+    "laycan_end": "2027-04-20",
+    "freight_terms": "Liner terms",
+    "incoterm": "CIF",
+    "contact_name": "Miriam Seidel",
+    "contact_company": "Seidel Energieverteilung GmbH",
+    "contact_phone": "+49 341 000 0000"
+  },
+  "calculated_not_stated": [
+    "volume_per_piece_m3",
+    "freight_tons_per_piece",
+    "total_freight_tons"
+  ],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [
+    {
+      "type": "conflict",
+      "field": "weight_per_piece_t",
+      "values": [
+        {
+          "value": 80,
+          "quote": "80 t per module",
+          "attachment": false
+        },
+        {
+          "value": 84,
+          "quote": "E36-packing-list.xlsx, sheet 'Packing list', row 5",
+          "attachment": true
+        }
+      ]
+    }
+  ],
+  "source_quotes": {
+    "cargo_name": "electrical switchgear modules",
+    "pieces": "2 electrical switchgear modules",
+    "length_m": "E36-packing-list.xlsx, sheet 'Packing list', row 5",
+    "width_m": "E36-packing-list.xlsx, sheet 'Packing list', row 5",
+    "height_m": "E36-packing-list.xlsx, sheet 'Packing list', row 5",
+    "pre_carriage": "Please collect by truck",
+    "collect_from": "at the warehouse in Västerås",
+    "stowage": "under deck only",
+    "stackable": "they are not stackable",
+    "dangerous_goods": "No dangerous goods",
+    "loading_method": "ship's gear",
+    "port_of_loading": "from Gothenburg, Sweden",
+    "port_of_discharge": "to Sohar, Oman",
+    "cargo_ready_date": "Ready on 5 April 2027",
+    "laycan_start": "laycan 10-20 April 2027",
+    "laycan_end": "laycan 10-20 April 2027",
+    "freight_terms": "Liner terms",
+    "incoterm": "CIF Sohar",
+    "contact_name": "Miriam Seidel",
+    "contact_company": "Seidel Energieverteilung GmbH (fictional)",
+    "contact_phone": "+49 341 000 0000"
+  },
+  "missing_details_request": "Dear Miriam Seidel,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- the gross weight per piece: your enquiry says both \"80 t per module\" and 84 (E36-packing-list.xlsx, sheet 'Packing list', row 5)\n\nKind regards,\nNord Cargo",
+  "usage": {
+    "model": "claude-opus-5-6",
+    "input_tokens": 5848,
+    "output_tokens": 1474,
+    "seconds": 9.6,
+    "cost_usd": 0.052872
+  }
+}

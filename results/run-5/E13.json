@@ -1,0 +1,76 @@
+{
+  "enquiry_id": "E13",
+  "fields": {
+    "cargo_name": "distillation column",
+    "pieces": null,
+    "length_m": 54,
+    "width_m": 4,
+    "height_m": 4,
+    "weight_per_piece_t": 180,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "stowage": "On deck",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": null,
+    "volume_per_piece_m3": 864,
+    "freight_tons_per_piece": 864,
+    "total_freight_tons": null,
+    "port_of_loading": "Busan",
+    "port_of_discharge": "Port Hedland",
+    "cargo_ready_date": "2027-04-20",
+    "laycan_start": "2027-04-25",
+    "laycan_end": "2027-05-05",
+    "freight_terms": "FILO",
+    "incoterm": "FOB",
+    "contact_name": null,
+    "contact_company": null,
+    "contact_phone": null
+  },
+  "calculated_not_stated": [
+    "volume_per_piece_m3",
+    "freight_tons_per_piece"
+  ],
+  "missing_fields": [
+    "pieces",
+    "contact_name",
+    "contact_company",
+    "contact_phone"
+  ],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "2 distillation columns",
+    "length_m": "Each column is 54 m long",
+    "width_m": "4.0 m wide",
+    "height_m": "4.0 m high",
+    "weight_per_piece_t": "weighs 180 t",
+    "pre_carriage": "We deliver to the port of Busan",
+    "stowage": "they will have to go on deck",
+    "stackable": "They cannot be stacked",
+    "dangerous_goods": "No DG",
+    "loading_method": "loading with ship's gear",
+    "port_of_loading": "from Busan",
+    "port_of_discharge": "to Port Hedland",
+    "cargo_ready_date": "The columns are ready on 20 April 2027",
+    "laycan_start": "laycan 25 April to 5 May 2027",
+    "laycan_end": "laycan 25 April to 5 May 2027",
+    "freight_terms": "Please quote FILO",
+    "incoterm": "Sale is FOB Busan"
+  },
+  "missing_details_request": "Dear Sir or Madam,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- the number of pieces\n- a contact name\n- your company name\n- a phone number\n\nKind regards,\nNord Cargo",
+  "notes": "pieces: left out, invalid literal for int() with base 10: '{\"pieces\": 2}'",
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 1348,
+    "output_tokens": 1159,
+    "seconds": 30.1,
+    "cost_usd": 0
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "enquiry_id": "E16",
+  "fields": {
+    "cargo_name": "electrical switchgear module (e-house)",
+    "pieces": 2,
+    "length_m": 18,
+    "width_m": 4.5,
+    "height_m": 4.2,
+    "weight_per_piece_t": 80,
+    "pre_carriage": "Road",
+    "collect_from": "Västerås",
+    "stowage": "Under deck only",
+    "stackable": null,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "total_weight_t": 160,
+    "volume_per_piece_m3": 340.2,
+    "freight_tons_per_piece": 340.2,
+    "total_freight_tons": 680.4,
+    "port_of_loading": "Gothenburg",
+    "port_of_discharge": "Sohar",
+    "cargo_ready_date": "2027-04-05",
+    "laycan_start": "2027-04-10",
+    "laycan_end": "2027-04-20",
+    "freight_terms": "Liner terms",
+    "incoterm": "CIF",
+    "contact_name": "Isabel Nowotny",
+    "contact_company": "Nowotny Schaltanlagen GmbH",
+    "contact_phone": "+49 351 000 0000"
+  },
+  "calculated_not_stated": [
+    "total_weight_t",
+    "volume_per_piece_m3",
+    "freight_tons_per_piece",
+    "total_freight_tons"
+  ],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [
+    {
+      "type": "conflict",
+      "field": "stackable",
+      "values": [
+        {
+          "value": false,
+          "quote": "Not stackable",
+          "attachment": false
+        },
+        {
+          "value": true,
+          "quote": "the modules can be double-stacked",
+          "attachment": false
+        }
+      ]
+    }
+  ],
+  "source_quotes": {
+    "cargo_name": "electrical switchgear modules (e-houses)",
+    "pieces": "2 electrical switchgear modules (e-houses)",
+    "length_m": "18.0 m long",
+    "width_m": "4.5 m wide",
+    "height_m": "4.2 m high",
+    "weight_per_piece_t": "weighs 80 t",
+    "pre_carriage": "Please arrange road transport to Gothenburg",
+    "collect_from": "at the warehouse in Västerås",
+    "stowage": "under deck only",
+    "dangerous_goods": "No dangerous goods",
+    "loading_method": "loading with ship's gear",
+    "port_of_loading": "from Gothenburg, Sweden",
+    "port_of_discharge": "to Sohar, Oman",
+    "cargo_ready_date": "Ready on 5 April 2027",
+    "laycan_start": "Laycan 10-20 April 2027",
+    "laycan_end": "Laycan 10-20 April 2027",
+    "freight_terms": "liner terms",
+    "incoterm": "CIF Sohar",
+    "contact_name": "Isabel Nowotny",
+    "contact_company": "Nowotny Schaltanlagen GmbH (fictional)",
+    "contact_phone": "+49 351 000 0000"
+  },
+  "missing_details_request": "Dear Isabel Nowotny,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- whether the cargo can be stacked: your enquiry says both \"Not stackable\" and \"the modules can be double-stacked\"\n\nKind regards,\nNord Cargo",
+  "usage": {
+    "model": "claude-opus-5-6",
+    "input_tokens": 5735,
+    "output_tokens": 1381,
+    "seconds": 8.9,
+    "cost_usd": 0.05056
+  }
+}

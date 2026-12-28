@@ -1,0 +1,74 @@
+{
+  "enquiry_id": "E03",
+  "fields": {
+    "cargo_name": "gas turbine in its transport frame",
+    "pieces": null,
+    "length_m": 12,
+    "width_m": 4.5,
+    "height_m": 4.6,
+    "weight_per_piece_t": 290,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Genoa",
+    "port_of_discharge": "Dammam",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": null,
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "FOB",
+    "contact_name": "Matthias Kroll",
+    "contact_company": "Kroll & Westhoff Energieanlagen GmbH",
+    "contact_phone": "+49 201 000 0000",
+    "total_weight_t": null,
+    "volume_per_piece_m3": 248.4,
+    "freight_tons_per_piece": 290,
+    "total_freight_tons": null
+  },
+  "calculated_not_stated": [
+    "volume_per_piece_m3",
+    "freight_tons_per_piece"
+  ],
+  "missing_fields": [
+    "pieces",
+    "freight_terms"
+  ],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "cargo_name": "One gas turbine in its transport frame",
+    "length_m": "12.0 m long",
+    "width_m": "4.5 m wide",
+    "height_m": "4.6 m high",
+    "weight_per_piece_t": "290 t",
+    "pre_carriage": "We deliver the unit to the port of Genoa ourselves, so no pre-carriage is needed",
+    "port_of_loading": "port of Genoa",
+    "port_of_discharge": "Discharge port is Dammam, Saudi Arabia",
+    "cargo_ready_date": "1 March 2027",
+    "laycan_start": "5 to 15 March 2027",
+    "laycan_end": "5 to 15 March 2027",
+    "stowage": "It has to go under deck",
+    "stackable": "cannot be stacked",
+    "dangerous_goods": "No dangerous goods",
+    "loading_method": "lifted by beam at the trunnions, using the ship's gear",
+    "incoterm": "FOB Genoa",
+    "contact_name": "Matthias Kroll",
+    "contact_company": "Kroll & Westhoff Energieanlagen GmbH (fictional)",
+    "contact_phone": "+49 201 000 0000"
+  },
+  "missing_details_request": "Dear Matthias Kroll,\n\nThank you for your enquiry. To prepare our quotation, could you please confirm:\n\n- the number of pieces\n- the freight terms (liner terms, FIO, FILO or LIFO)\n\nKind regards,\nNord Cargo",
+  "usage": {
+    "model": "qwen3.5:4b",
+    "version": "d8b0f5e9760c",
+    "input_tokens": 926,
+    "output_tokens": 849,
+    "seconds": 17.3
+  }
+}
