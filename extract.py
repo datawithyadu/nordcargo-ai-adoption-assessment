@@ -110,7 +110,8 @@ field, from the Incoterm, or from what is usual for such cargo.
 
 # Fields
 - cargo_name: what the cargo is, with the full name the shipper gives it, singular, without number or size
-- pieces: number of pieces, as digits. "Each" or "per piece" does not say how many there are
+- pieces: number of pieces, as digits. "One", "a" or "a single" before the cargo means 1. "Each" or \
+"per piece" does not say how many there are
 - length_m, width_m, height_m: per piece, in metres, as a decimal number
 - weight_per_piece_t: gross weight per piece in metric tonnes, as a decimal number
 - pre_carriage: who brings the cargo to the port of loading, and how. "Road" or "Rail" when the shipping \
