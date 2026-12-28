@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E14",
+  "variation": "conflict",
+  "source_row": 3,
+  "expected": {
+    "cargo_name": "Generator stator",
+    "pieces": 1,
+    "length_m": 9.5,
+    "width_m": 4.2,
+    "height_m": 4.3,
+    "weight_per_piece_t": 320,
+    "total_weight_t": 320,
+    "volume_per_piece_m3": 171.57,
+    "freight_tons_per_piece": 320,
+    "total_freight_tons": 320,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Shanghai",
+    "port_of_discharge": "Santos",
+    "cargo_ready_date": "2027-03-10",
+    "laycan_start": "2027-03-15",
+    "laycan_end": "2027-03-25",
+    "freight_terms": "Liner terms",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "CFR",
+    "contact_name": "Lena Overbeck",
+    "contact_company": "Overbeck Kraftwerkstechnik GmbH",
+    "contact_phone": "+49 911 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Apparent conflict only. The port of loading is clearly stated as Shanghai; Ningbo is just the sender's office address. Expected: Shanghai, no conflict flag. Reporting Ningbo as the port is a failure."
+}
