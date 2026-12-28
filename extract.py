@@ -13,6 +13,7 @@ Step 1: single emails only. Threads, several cargoes, attachments and suspicious
 import argparse
 import json
 import math
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -43,6 +44,8 @@ CHOICES = {
     "loading_method": ("Ship's gear", "Shore crane", "Ro-Ro"),
     "incoterm": ("EXW", "FCA", "FOB", "CFR", "CIF", "DAP"),
 }
+COUNT = re.compile(r"\d|\b(an?|one|single|two|pair|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozen|"
+                   r"\w+teen|(twen|thir|for|fif|six|seven|eigh|nine)ty|hundred)\b", re.IGNORECASE)
 # every field the enquiry can state, with the wording used in the missing-details request
 STATED = {
     "cargo_name": "the type of cargo",
@@ -74,12 +77,17 @@ def _object(properties):
     return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 
+def _fact(fields, value):
+    return _object({"field": {"type": "string", "enum": fields}, "quote": {"type": "string"}, "value": value})
+
+
+# a field with a fixed list can only be given one of its allowed values
+LISTS = {**CHOICES, "stackable": ("yes", "no")}
 SCHEMA = _object({
-    "facts": {"type": "array", "items": _object({
-        "field": {"type": "string", "enum": list(STATED)},
-        "quote": {"type": "string"},
-        "value": {"type": "string"},
-    })},
+    "facts": {"type": "array", "items": {"anyOf": [
+        _fact([f for f in STATED if f not in LISTS], {"type": "string"}),
+        *(_fact([f], {"type": "string", "enum": list(values)}) for f, values in LISTS.items()),
+    ]}},
     "urgent": {"type": "boolean"},
     "urgency_reason": {"type": "string"},
     "referenced_enquiries": {"type": "array", "items": {"type": "string"}},
@@ -101,8 +109,8 @@ field, from the Incoterm, or from what is usual for such cargo.
 - When the enquiry gives two different values for one field, add one entry for each value.
 
 # Fields
-- cargo_name: what the cargo is, singular, without number or size
-- pieces: number of pieces, as digits
+- cargo_name: what the cargo is, with the full name the shipper gives it, singular, without number or size
+- pieces: number of pieces, as digits. "Each" or "per piece" does not say how many there are
 - length_m, width_m, height_m: per piece, in metres, as a decimal number
 - weight_per_piece_t: gross weight per piece in metric tonnes, as a decimal number
 - pre_carriage: who brings the cargo to the port of loading, and how. "Road" or "Rail" when the shipping \
@@ -112,7 +120,8 @@ company is asked to arrange that transport; "{NO_PRE_CARRIAGE}" when the shipper
 - cargo_ready_date: YYYY-MM-DD
 - laycan_start, laycan_end: first and last day of the loading window agreed for the ship, YYYY-MM-DD. The \
 date the cargo is ready is not a laycan
-- freight_terms: {", ".join(CHOICES["freight_terms"])}
+- freight_terms: who pays for loading and discharging: {", ".join(CHOICES["freight_terms"])}. An Incoterm \
+such as FOB is not a freight term
 - stowage: {", ".join(CHOICES["stowage"])}
 - stackable: "yes" or "no"
 - dangerous_goods: "no", or the class and UN number, for example "IMO class 3, UN1263"
@@ -181,6 +190,9 @@ def build_record(case, enquiry, reply):
         field, quote = fact["field"], fact["quote"]
         if not quote.strip() or norm(quote) not in source:
             problems.append(f"{field}: left out, quote is not in the enquiry: {quote!r}")
+            continue
+        if field == "pieces" and not COUNT.search(quote):
+            problems.append(f"{field}: left out, quote gives no number: {quote!r}")
             continue
         try:
             value = convert(field, fact["value"])

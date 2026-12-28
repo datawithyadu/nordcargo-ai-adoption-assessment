@@ -17,13 +17,14 @@ ANSWERS = ev.load_answers()
 
 
 def reply_for(case):
-    """The reply of a perfect AI: every stated value, quoted with the first line of the email."""
-    quote = next(x for x in ex.read_enquiry(case).splitlines() if x.strip())
+    """The reply of a perfect AI: every stated value, quoted with a line of the email."""
+    lines = [x for x in ex.read_enquiry(case).splitlines() if x.strip()]
     facts = []
     for field in ex.STATED:
         value = ANSWERS[case]["expected"][field]
         if value is not None:
             text = {True: "yes", False: "no"}[value] if isinstance(value, bool) else str(value)
+            quote = next(x for x in lines if ex.COUNT.search(x)) if field == "pieces" else lines[0]
             facts.append({"field": field, "quote": quote, "value": text})
     return {"facts": facts, "urgent": False, "urgency_reason": "", "referenced_enquiries": []}
 
@@ -68,6 +69,25 @@ class Records(unittest.TestCase):
         self.assertIsNone(record["fields"]["total_weight_t"])
         self.assertEqual(record["missing_fields"], ["pieces"])
         self.assertIn("quote is not in the enquiry", record["notes"])
+
+    def test_count_needs_a_number_in_the_quote(self):
+        record = build("E05", lambda r: r["facts"].append({"field": "pieces", "quote": "Each coil", "value": "1"}))
+        self.assertIsNone(record["fields"]["pieces"])
+        self.assertIsNone(record["fields"]["total_freight_tons"])
+        self.assertIn("pieces", record["missing_fields"])
+        for quote in ("3 press frames", "one power transformer", "bought a lovely yacht", "Forty coils", "sixteen"):
+            self.assertTrue(ex.COUNT.search(quote), quote)
+        for quote in ("Each coil", "per piece", "steel coils", "the unit", "weight"):
+            self.assertFalse(ex.COUNT.search(quote), quote)
+
+    def test_schema_covers_every_field_once(self):
+        options = ex.SCHEMA["properties"]["facts"]["items"]["anyOf"]
+        fields = [f for o in options for f in o["properties"]["field"]["enum"]]
+        self.assertEqual(sorted(fields), sorted(ex.STATED))
+        for option in options:
+            for field in option["properties"]["field"]["enum"]:
+                for value in option["properties"]["value"].get("enum", []):
+                    ex.convert(field, value)
 
     def test_wrong_format_is_left_out(self):
         for field, value in (("length_m", "7,5"), ("length_m", "nan"), ("length_m", "-2"), ("pieces", "2.5"),
