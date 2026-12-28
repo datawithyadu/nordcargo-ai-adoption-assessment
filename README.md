@@ -127,6 +127,8 @@ python -m venv .venv
 .venv\Scripts\streamlit run app.py
 ```
 
+"Try your own email" in the demo reads a new, made-up email live. It needs an Anthropic API key in `.env`, costs about USD 0.05 per email and works only on your own computer. Never paste a real enquiry.
+
 ## What comes next
 
 The top-ranked use case from Phase 2 becomes a pilot prototype, measured against the KPIs from this assessment. Expected candidate: automating the rule-based checks and flagging missing enquiry information, to be confirmed by the scoring.
