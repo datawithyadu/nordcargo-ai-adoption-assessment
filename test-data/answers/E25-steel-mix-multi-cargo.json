@@ -1,0 +1,69 @@
+{
+  "enquiry_id": "E25",
+  "variation": "multi-cargo",
+  "source_row": [
+    19,
+    20
+  ],
+  "expected": {
+    "cargo_lines": [
+      {
+        "cargo_name": "Steel coil",
+        "pieces": 120,
+        "length_m": 1.8,
+        "width_m": 1.8,
+        "height_m": 1.6,
+        "weight_per_piece_t": 22,
+        "total_weight_t": 2640,
+        "volume_per_piece_m3": 5.184,
+        "freight_tons_per_piece": 22,
+        "total_freight_tons": 2640,
+        "pre_carriage": "Rail",
+        "collect_from": "Liège",
+        "stowage": "Under deck only",
+        "stackable": true,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      },
+      {
+        "cargo_name": "Steel beams",
+        "pieces": 60,
+        "length_m": 18,
+        "width_m": 1.2,
+        "height_m": 0.8,
+        "weight_per_piece_t": 15,
+        "total_weight_t": 900,
+        "volume_per_piece_m3": 17.28,
+        "freight_tons_per_piece": 17.28,
+        "total_freight_tons": 1036.8,
+        "pre_carriage": "Rail",
+        "collect_from": "Liège",
+        "stowage": "Under deck only",
+        "stackable": true,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      }
+    ],
+    "total_weight_t": 3540,
+    "total_freight_tons": 3676.8,
+    "port_of_loading": "Ghent",
+    "port_of_discharge": "Alexandria",
+    "cargo_ready_date": "2027-03-01",
+    "laycan_start": "2027-03-05",
+    "laycan_end": "2027-03-15",
+    "freight_terms": "FIO",
+    "incoterm": "CFR",
+    "contact_name": "Bernd Osterkamp",
+    "contact_company": "Osterkamp Stahlexport GmbH",
+    "contact_phone": "+49 271 000 0000"
+  },
+  "calculated_not_stated": ["cargo_lines[].total_weight_t", "cargo_lines[].volume_per_piece_m3", "cargo_lines[].freight_tons_per_piece", "cargo_lines[].total_freight_tons", "total_weight_t", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "The stackable flag belongs to each line. In the cargo sheet both products are stackable, so both lines are true. The coils are charged by weight, the beams by volume (17.28 m³ against 15 t)."
+}

@@ -1,0 +1,88 @@
+{
+  "enquiry_id": "E23",
+  "variation": "multi-cargo",
+  "source_row": [
+    5,
+    6,
+    7
+  ],
+  "expected": {
+    "cargo_lines": [
+      {
+        "cargo_name": "Wind turbine blade",
+        "pieces": 9,
+        "length_m": 80,
+        "width_m": 4.5,
+        "height_m": 3.5,
+        "weight_per_piece_t": 25,
+        "total_weight_t": 225,
+        "volume_per_piece_m3": 1260,
+        "freight_tons_per_piece": 1260,
+        "total_freight_tons": 11340,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "On deck",
+        "stackable": true,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      },
+      {
+        "cargo_name": "Wind turbine tower section",
+        "pieces": 12,
+        "length_m": 30,
+        "width_m": 4.6,
+        "height_m": 4.6,
+        "weight_per_piece_t": 75,
+        "total_weight_t": 900,
+        "volume_per_piece_m3": 634.8,
+        "freight_tons_per_piece": 634.8,
+        "total_freight_tons": 7617.6,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "Deck or under deck",
+        "stackable": false,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      },
+      {
+        "cargo_name": "Wind turbine nacelle",
+        "pieces": 3,
+        "length_m": 14,
+        "width_m": 4.3,
+        "height_m": 4.2,
+        "weight_per_piece_t": 110,
+        "total_weight_t": 330,
+        "volume_per_piece_m3": 252.84,
+        "freight_tons_per_piece": 252.84,
+        "total_freight_tons": 758.52,
+        "pre_carriage": "None (shipper delivers to port)",
+        "collect_from": null,
+        "stowage": "Under deck only",
+        "stackable": false,
+        "dangerous_goods": false,
+        "loading_method": "Ship's gear"
+      }
+    ],
+    "total_weight_t": 1455,
+    "total_freight_tons": 19716.12,
+    "port_of_loading": "Esbjerg",
+    "port_of_discharge": "Baltimore",
+    "cargo_ready_date": "2027-04-01",
+    "laycan_start": "2027-04-05",
+    "laycan_end": "2027-04-20",
+    "freight_terms": "FILO",
+    "incoterm": "FOB",
+    "contact_name": "Hauke Lorenzen",
+    "contact_company": "Lorenzen Windprojekte GmbH",
+    "contact_phone": "+49 481 000 0000"
+  },
+  "calculated_not_stated": ["cargo_lines[].total_weight_t", "cargo_lines[].volume_per_piece_m3", "cargo_lines[].freight_tons_per_piece", "cargo_lines[].total_freight_tons", "total_weight_t", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Three cargo lines, one record. With the cargo sheet values all three lines are charged by volume, including the nacelles (252.84 m³ against 110 t). 'Three turbines' is context, not a number of pieces."
+}
