@@ -1,0 +1,42 @@
+{
+  "enquiry_id": "E42",
+  "variation": "clean",
+  "source_row": 5,
+  "expected": {
+    "cargo_name": "Wind turbine blade",
+    "pieces": 9,
+    "length_m": 80,
+    "width_m": 4.5,
+    "height_m": 3.5,
+    "weight_per_piece_t": 25,
+    "total_weight_t": 225,
+    "volume_per_piece_m3": 1260,
+    "freight_tons_per_piece": 1260,
+    "total_freight_tons": 11340,
+    "pre_carriage": "None (shipper delivers to port)",
+    "collect_from": null,
+    "port_of_loading": "Esbjerg",
+    "port_of_discharge": "Baltimore",
+    "cargo_ready_date": "2027-04-01",
+    "laycan_start": "2027-04-05",
+    "laycan_end": "2027-04-20",
+    "freight_terms": "FILO",
+    "stowage": "On deck",
+    "stackable": true,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "FOB",
+    "contact_name": "Anke Thomsen",
+    "contact_company": "Nordlicht Rotorblatt GmbH",
+    "contact_phone": "+49 461 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "notes": "Clean baseline. Freight tons follow volume (1260 m³ per blade), not weight (25 t)."
+}
