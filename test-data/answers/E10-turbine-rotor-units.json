@@ -1,0 +1,51 @@
+{
+  "enquiry_id": "E10",
+  "variation": "units",
+  "source_row": 4,
+  "expected": {
+    "cargo_name": "Steam turbine rotor",
+    "pieces": 2,
+    "length_m": 9,
+    "width_m": 2.5,
+    "height_m": 2.6,
+    "weight_per_piece_t": 85,
+    "total_weight_t": 170,
+    "volume_per_piece_m3": 58.5,
+    "freight_tons_per_piece": 85,
+    "total_freight_tons": 170,
+    "pre_carriage": "Rail",
+    "collect_from": "Elbląg",
+    "port_of_loading": "Gdynia",
+    "port_of_discharge": "Chennai",
+    "cargo_ready_date": "2027-02-20",
+    "laycan_start": "2027-03-01",
+    "laycan_end": "2027-03-10",
+    "freight_terms": "Liner terms",
+    "stowage": "Under deck only",
+    "stackable": false,
+    "dangerous_goods": false,
+    "loading_method": "Ship's gear",
+    "incoterm": "DAP",
+    "contact_name": "Joachim Weidlich",
+    "contact_company": "Weidlich Turbinenservice GmbH",
+    "contact_phone": "+49 355 000 0000"
+  },
+  "calculated_not_stated": ["total_weight_t", "volume_per_piece_m3", "freight_tons_per_piece", "total_freight_tons"],
+  "missing_fields": [],
+  "priority": {
+    "level": "normal",
+    "reason": null,
+    "referenced_enquiries": []
+  },
+  "flags": [],
+  "source_quotes": {
+    "length_m": "9,00 m x 2,50 m x 2,60 m",
+    "width_m": "9,00 m x 2,50 m x 2,60 m",
+    "height_m": "9,00 m x 2,50 m x 2,60 m",
+    "weight_per_piece_t": "85.000 kg",
+    "cargo_ready_date": "20.02.2027",
+    "laycan_start": "01.03.2027 - 10.03.2027",
+    "laycan_end": "01.03.2027 - 10.03.2027"
+  },
+  "notes": "German number and date formats: '85.000 kg' is 85 t, not 85 kg; '01.03.2027' is 1 March 2027."
+}
