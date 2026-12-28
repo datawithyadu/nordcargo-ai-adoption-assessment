@@ -339,6 +339,16 @@ class Attachments(unittest.TestCase):
         self.assertIsNone(build("E32", set_fact("length_m", attachment="other.xlsx"))["fields"]["length_m"])
         self.assertIsNone(build("E32", set_pieces(value="7"))["fields"]["pieces"])
 
+    def test_text_of_a_cell_finds_its_row(self):
+        def change(reply):
+            reply["cargoes"][1].update(name_attachment="E33-packing-list.xlsx", name_quote="Accessory crate")
+        record = build("E33", change)
+        self.assertEqual(record["fields"]["cargo_lines"][1]["cargo_name"], "Accessory crate")
+        self.assertEqual(record["source_quotes"]["cargo_lines[1].cargo_name"],
+                         "E33-packing-list.xlsx, sheet 'Packing list', row 6")
+        with self.assertRaises(ValueError):  # nine rows have this text
+            att.find_rows(att.load("E32-packing-list.xlsx"), "Wind turbine blade")
+
     def test_totals_row_is_no_cargo(self):
         rows = att.find_rows(att.load("E33-packing-list.xlsx"), "row 7")[1]
         self.assertFalse(att.supported("pieces", 7, rows))

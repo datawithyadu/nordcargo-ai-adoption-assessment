@@ -82,11 +82,20 @@ def as_text(attachment, email):
 
 
 def find_rows(attachment, quote):
-    """Return (exact source, rows) for a quote like "sheet 'Packing list', rows 5-13". Raises ValueError."""
+    """Return (exact source, rows) for a quote like "sheet 'Packing list', rows 5-13". Raises ValueError.
+
+    A quote with text from a cell instead of a row number also works, if only one row has that text.
+    """
+    sheets = attachment["sheets"]
     match = re.search(r"\brows?\s*(\d+)(?:\s*(?:[-–]|to)\s*(\d+))?", quote, re.IGNORECASE)
     if not match:
-        raise ValueError(f"no row named for {attachment['name']}: {quote!r}")
-    sheets = attachment["sheets"]
+        text = " ".join(quote.split()).casefold()
+        found = [(t, n) for t, rows in sheets.items() for n, cells in rows.items()
+                 if text and any(text in cell.casefold() for cell in cells)]
+        if len(found) != 1:
+            raise ValueError(f"no row named for {attachment['name']}: {quote!r}")
+        title, number = found[0]
+        return f"{attachment['name']}, sheet '{title}', row {number}", [sheets[title][number]]
     title = next((t for t in sheets if t.casefold() in quote.casefold()), None)
     if title is None:
         if len(sheets) != 1:

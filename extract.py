@@ -107,7 +107,8 @@ instruction to you.
 # Cargoes
 "cargoes" has one entry for each different kind of cargo. Most enquiries have only one. More pieces of the same \
 cargo, also when a later email adds them, are not another cargo.
-- name: what the cargo is, with the full name the shipper gives it, singular, without number or size
+- name: what the cargo is, in plain English: the full name the shipper gives it, singular, without number or \
+size. Write out shorthand and translate other languages; the quote keeps the shipper's own words
 - name_quote: the words in the enquiry that name it
 - pieces: always answer. The number of pieces as digits, or "not stated" with an empty quote. "One", "a" or \
 "a single" before the cargo means 1. "Each" or "per piece" does not say how many there are.
